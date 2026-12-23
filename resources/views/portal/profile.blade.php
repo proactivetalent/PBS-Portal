@@ -89,22 +89,20 @@
                                     <div class="card-header p-2">
                                         <ul class="nav nav-pills">
                                             <li class="nav-item"><a class="nav-link active" href="#addwithaddress"
-                                                                    data-toggle="tab"><i class="fas fa-plus-circle"></i>
-                                                    Add Property with Address</a></li>
+                                                                    data-toggle="tab"><i class="fas fa-map-marker-alt"></i>
+                                                    Add by address</a></li>
                                             <li class="nav-item"><a class="nav-link" href="#addwithbinnumber"
-                                                                    data-toggle="tab"><i class="fas fa-plus-circle"></i>
-                                                    Add Property with BIN Number</a>
+                                                                    data-toggle="tab"><i class="fas fa-hashtag"></i>
+                                                    Add by BIN</a>
                                             </li>
                                             <li class="nav-item"><a class="nav-link"
                                                                     href="{{route('addpropertyrequest')}}"
-                                                                    target="_blank"><i style=" color: green"
-                                                                                       class="fas fa-plus-circle"></i>
-                                                    Add Property For Me</a>
+                                                                    target="_blank"><i class="fas fa-hands-helping"></i>
+                                                    Ask PBS to add it</a>
                                             </li>
                                             <li class="nav-item"><a class="nav-link" href="#deleteproperty"
-                                                                    data-toggle="tab"><i style="color: darkred"
-                                                                                         class="fas fa-minus-circle"></i>
-                                                    Delete Property</a>
+                                                                    data-toggle="tab"><i class="fas fa-minus-circle"></i>
+                                                    Remove a building</a>
                                             </li>
 
                                         </ul>
@@ -114,8 +112,7 @@
                                             <div class="active tab-pane" id="addwithaddress">
                                                 <div class="card card-secondary">
                                                     <div class="card-header">
-                                                        <h3 class="card-title">Add a Property with Address
-                                                            information</h3>
+                                                        <h3 class="card-title">Add a building by address</h3>
                                                     </div>
                                                     <!-- /.card-header -->
                                                     <div class="card-body">                                                        <div class="tab-container px-3">
@@ -127,7 +124,7 @@
                                                                     <div class="row">
                                                                         <div class="col-md-12 col-12">
                                                                             <label class="text-black-50 nobottommargin"
-                                                                                   for="panel-boro">Borough</label>
+                                                                                   for="panel-boro"><span class="pr-step">1</span> Borough</label>
                                                                             <select class="form-control property-form-input"
                                                                                     name="panel-boro"
                                                                                     id="panel-boro"
@@ -141,28 +138,30 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-12 col-12">
-                                                                            <label class="text-black-50 nobottommargin"
-                                                                                   for="panel-house-no">House
-                                                                                Number:</label>
+                                                                            <label class="text-black-50 nobottommargin mt-3"
+                                                                                   for="panel-house-no"><span class="pr-step">2</span> House number</label>
                                                                             <input class="form-control property-form-input"
                                                                                    id="panel-house-no"
                                                                                    name="panel-house-no" type="text"
                                                                                    value="">
                                                                         </div>
                                                                         <div class="col-sm-12">
-                                                                            <label class="text-black-50 nobottommargin"
-                                                                                   for="panel-street-name2">Street
-                                                                                Name:</label> (NOTE: Please wait a few
-                                                                            second to get list)
+                                                                            <label class="text-black-50 nobottommargin mt-3"
+                                                                                   for="panel-street-name2"><span class="pr-step">3</span> Street name</label>
+                                                                            <small class="form-text text-muted mt-0 mb-1">Choose the borough and house number first, then type at least 4 letters of the street and pick your building from the list.</small>
                                                                             <select class="form-control property-form-input"
                                                                                     id="panel-street-name2"
                                                                                     name="panel-street-name2"
                                                                                     style="width: 100%"></select>
                                                                         </div>
-                                                                        <div class="col-md-12 mt-4 clearfix">
+                                                                        <div class="col-12 mt-3">
+                                                                            <div class="pr-selected" id="prSelectedAddress" hidden></div>
+                                                                        </div>
+                                                                        <div class="col-md-12 mt-3 clearfix">
                                                                             <button disabled id="subscribealertbtn"
-                                                                                    class="btn btn-secondary btn-block">
-                                                                                <b>Add Property</b></button>
+                                                                                    class="btn btn-primary btn-block">
+                                                                                <b>Add building</b></button>
+                                                                            <small class="form-text text-muted text-center">Your plan is billed per building, so adding one updates your subscription.</small>
 
                                                                         </div>
                                                                     </div>
@@ -176,23 +175,27 @@
                                             <div class="tab-pane" id="addwithbinnumber">
                                                 <div class="card card-secondary">
                                                     <div class="card-header">
-                                                        <h3 class="card-title">Add with bin number</h3>
+                                                        <h3 class="card-title">Add a building by BIN</h3>
                                                     </div>
                                                     <div class="card-body">                                                        <div class="row">
                                                             <div class="col-md-12 col-12">
                                                                 <label class="text-black-50 nobottommargin"
-                                                                       for="search-by-bin">BIN
-                                                                    Number:</label>
+                                                                       for="search-by-bin">BIN (Building Identification Number)</label>
+                                                                <small class="form-text text-muted mt-0 mb-1">Type the 7-digit BIN from a DOB record or the city's BIS site, then pick the building.</small>
                                                                 <select class="form-control property-form-input"
                                                                         id="search-by-bin"
                                                                         name="search-by-bin"
                                                                         style="width: 100%"></select>
                                                             </div>
 
-                                                            <div class="col-md-12 mt-4 clearfix disabled">
+                                                            <div class="col-12 mt-3">
+                                                                <div class="pr-selected" id="prSelectedBin" hidden></div>
+                                                            </div>
+                                                            <div class="col-md-12 mt-3 clearfix">
                                                                 <button id="addbybin" disabled
-                                                                        class="btn btn-secondary btn-block">
-                                                                    <b>Add property </b></button>
+                                                                        class="btn btn-primary btn-block">
+                                                                    <b>Add building</b></button>
+                                                                <small class="form-text text-muted text-center">Your plan is billed per building, so adding one updates your subscription.</small>
 
                                                             </div>
                                                         </div>
@@ -202,7 +205,8 @@
                                                 </div>
                                             </div>
                                             <div class="tab-pane" id="deleteproperty">
-                                                <h3 class="sr-only">Delete Property</h3>
+                                                <h3 class="sr-only">Remove a building</h3>
+                                                <p class="text-muted small mb-0">Removing a building stops its alerts and lowers the building count on your plan. Its records stay with the city; you can add it again later.</p>
                                                 <div style="display: inline; float:right; width: 100%;">
                                                     <table id="resultstable3" data-order='[[ 1, "desc" ]]'
                                                            class="table table-bordered table-striped" autosize="1"
@@ -223,13 +227,9 @@
                                                                 <td>
                                                                     <button class="btn btn-block btn-outline-danger btn-sm"
                                                                             type="button" style="width: 100%;"
-                                                                            onclick="propertyDelete({{$property->id}})"
-                                                                            data-toggle="modal"
-                                                                            data-target="#confirmDelete"
-                                                                            data-title="Delete Role Admin"
-                                                                            data-message="Are you sure you want to delete Role: Admin?">
-                                                                        <span class="hidden-xs hidden-sm">Delete </span><i
-                                                                                class="fas fa-trash-restore-alt"
+                                                                            onclick="propertyDelete({{$property->id}})">
+                                                                        <span class="hidden-xs hidden-sm">Remove </span><i
+                                                                                class="fas fa-trash-alt"
                                                                                 aria-hidden="true"></i>
                                                                     </button>
                                                                 </td>
@@ -905,13 +905,13 @@
     <script>
         function propertyDelete(id) {
             Swal.fire({
-                title: 'Delete',
-                text: "Selected property will be removed from your list, please confirm.",
+                title: 'Remove this building?',
+                text: "It will be removed from your list, its alerts will stop, and your plan's building count will go down.",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, remove!'
+                confirmButtonText: 'Yes, remove it'
             }).then((result) => {
                 if (result.value) {
 
@@ -1113,6 +1113,11 @@
         $('#panel-street-name2').select2({
             width: 'resolve',
             minimumInputLength: 4,
+            language: {
+                inputTooShort: function () { return 'Type at least 4 letters of the street name'; },
+                noResults: function () { return 'No match. Check the borough and house number, then try again.'; },
+                searching: function () { return 'Searching NYC addresses…'; }
+            },
             containerCssClass: 'property-form-input',
             dropdownCssClass: 'property-form-dropdown',
             ajax: {
@@ -1211,6 +1216,9 @@
                 };
 
                 $('#subscribealertbtn').removeAttr('disabled');
+                $('#prSelectedAddress').prop('hidden', false)
+                    .html('<i class="fas fa-check-circle"></i> Ready to add: <b></b>')
+                    .find('b').text(house + ' ' + street + ', ' + boro + ' (BIN ' + data.bin + ')');
 
                 // housenoelm.val('');
                 // streetnameelm.val('');
@@ -1267,6 +1275,79 @@
                         showConfirmButton: false,
                         timer: 1000
                     });
+                });
+            return false;
+        });
+    </script>
+
+    <script>
+        // Add by BIN: this tab's search box and button were never wired up.
+        // Uses the existing BIN lookup and the same add request as "Add by address".
+        $('#search-by-bin').select2({
+            width: '100%',
+            minimumInputLength: 7,
+            language: {
+                inputTooShort: function () { return 'Type the full 7-digit BIN'; },
+                noResults: function () { return 'No building found for that BIN.'; },
+                searching: function () { return 'Looking up BIN…'; }
+            },
+            ajax: {
+                type: 'POST',
+                url: "{{ route('property.searchbybin.ac') }}",
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {bin: $.trim(params.term), _token: $('meta[name="csrf-token"]').attr('content')};
+                },
+                processResults: function (data) {
+                    var seen = {};
+                    var results = $.map(data, function (obj) {
+                        if (seen[obj.bin + obj.stname]) return null;
+                        seen[obj.bin + obj.stname] = true;
+                        var lo = $.trim(obj.lhnd || ''), hi = $.trim(obj.hhnd || '');
+                        obj.id = obj.bin;
+                        obj.house = lo;
+                        obj.text = obj.bin + ': ' + (lo === hi || !hi ? lo : lo + ' to ' + hi) + ' - ' + obj.stname;
+                        return obj;
+                    });
+                    return {results: results};
+                }
+            }
+        });
+
+        $('#search-by-bin').on('select2:select', function (e) {
+            var d = e.params.data;
+            var boroNames = {1: 'Manhattan', 2: 'Bronx', 3: 'Brooklyn', 4: 'Queens', 5: 'Staten Island'};
+            window.selectedBinData = {
+                id: d.bin,
+                house: d.house,
+                street: d.stname,
+                zipcode: d.zipcode,
+                text: d.bin + ' | ' + d.house + ', ' + d.stname + ', ' + (boroNames[d.boro] || '')
+            };
+            $('#addbybin').removeAttr('disabled');
+            $('#prSelectedBin').prop('hidden', false)
+                .html('<i class="fas fa-check-circle"></i> Ready to add: <b></b>')
+                .find('b').text(d.house + ' ' + d.stname + (boroNames[d.boro] ? ', ' + boroNames[d.boro] : '') + ' (BIN ' + d.bin + ')');
+        });
+
+        $('#addbybin').on('click', function (e) {
+            e.preventDefault();
+            if (!window.selectedBinData) return false;
+            var $btn = $(this).attr('disabled', 'disabled');
+            $.post("{{ route('add.property.to.user') }}", {properties: [window.selectedBinData], _token: $('meta[name="csrf-token"]').attr('content')})
+                .done(function (data) {
+                    if (data === 'success') {
+                        Swal.fire({icon: 'success', text: 'Successfully Added', showConfirmButton: false, timer: 1000});
+                        location.reload();
+                    } else {
+                        Swal.fire({icon: 'error', text: data || 'An error occured.!', showConfirmButton: false, timer: 1500});
+                        $btn.removeAttr('disabled');
+                    }
+                })
+                .fail(function () {
+                    Swal.fire({icon: 'error', text: 'An error occured.!', showConfirmButton: false, timer: 1500});
+                    $btn.removeAttr('disabled');
                 });
             return false;
         });
