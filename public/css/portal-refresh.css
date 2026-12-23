@@ -1,0 +1,409 @@
+/*
+ * PBS Portal refresh — phase 1 (design tokens + shell + shared surfaces)
+ *
+ * Presentation only. Loaded last by resources/views/portal/master.blade.php,
+ * after the layout's inline styles. Every rule is prefixed with `html body`
+ * so it outranks the older `!important` rules without touching them; to roll
+ * back, remove the one <link> line in master.blade.php.
+ *
+ * Keeps the PBS charcoal (#38403e) and adds the mint accent. No IDs, names,
+ * data attributes, widths used by scripts, or DataTables classes are changed.
+ */
+
+:root {
+    --pr-ink: #1f2624;
+    --pr-charcoal: #38403e;
+    --pr-charcoal-2: #2c3430;
+    --pr-slate: #616c66;
+    --pr-muted: #7d8783;
+    --pr-line: #e2e7e5;
+    --pr-line-strong: #cfd7d4;
+    --pr-canvas: #f4f6f5;
+    --pr-surface: #ffffff;
+    --pr-mint: #6ea665;
+    --pr-mint-soft: #e8f2e6;
+    --pr-mint-ink: #3f6f38;
+    --pr-danger: #b42318;
+    --pr-danger-soft: #fdecea;
+    --pr-warning: #9a6700;
+    --pr-warning-soft: #fdf3dc;
+    --pr-info: #2f6f86;
+    --pr-info-soft: #e6f1f5;
+    --pr-radius: 10px;
+    --pr-radius-sm: 7px;
+    --pr-shadow: 0 1px 2px rgba(31, 38, 36, .06), 0 1px 3px rgba(31, 38, 36, .04);
+    --pr-shadow-lg: 0 6px 18px rgba(31, 38, 36, .08);
+    --pr-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html body {
+    font-family: var(--pr-font) !important;
+    color: var(--pr-ink);
+    -webkit-font-smoothing: antialiased;
+}
+html body .content-wrapper {
+    background: var(--pr-canvas) !important;
+}
+html body a { color: #2d6a8a; }
+html body a:hover { color: #1d4f69; }
+html body :focus-visible {
+    outline: 2px solid var(--pr-mint) !important;
+    outline-offset: 2px;
+}
+
+/* ---------- Top bar ---------- */
+html body .main-header.navbar {
+    background: var(--pr-surface) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    box-shadow: none !important;
+}
+html body .main-header .nav-link {
+    color: var(--pr-slate) !important;
+}
+html body .main-header .nav-link:hover {
+    color: var(--pr-charcoal) !important;
+}
+html body .main-header .dropdown-menu {
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow-lg) !important;
+}
+
+/* ---------- Sidebar (stays charcoal; clearer active state) ---------- */
+html body .main-sidebar {
+    background: var(--pr-charcoal) !important;
+    box-shadow: none !important;
+}
+html body .main-sidebar .nav-sidebar .nav-link {
+    color: rgba(255, 255, 255, .78) !important;
+    border-radius: var(--pr-radius-sm) !important;
+    transition: background-color .12s ease, color .12s ease;
+}
+html body .main-sidebar .nav-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, .07) !important;
+    color: #fff !important;
+}
+html body .main-sidebar .nav-sidebar > .nav-item > .nav-link.active,
+html body .main-sidebar .nav-sidebar .nav-treeview .nav-link.active {
+    background: rgba(110, 166, 101, .18) !important;
+    color: #fff !important;
+    box-shadow: inset 3px 0 0 var(--pr-mint) !important;
+}
+html body .main-sidebar .nav-sidebar .menu-open > .nav-link {
+    background: rgba(255, 255, 255, .05) !important;
+    color: #fff !important;
+}
+html body .main-sidebar .nav-sidebar .nav-icon {
+    opacity: .85;
+}
+html body .main-sidebar .nav-header {
+    color: rgba(255, 255, 255, .45) !important;
+    font-size: .68rem !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* ---------- Page header ---------- */
+html body .content-header h1,
+html body .content-header .m-0 {
+    color: var(--pr-ink) !important;
+    font-size: 1.5rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -.01em;
+}
+html body .content-header .breadcrumb {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: .8rem;
+}
+html body .content-header .breadcrumb-item,
+html body .content-header .breadcrumb-item a {
+    color: var(--pr-muted) !important;
+}
+
+/* ---------- Cards ---------- */
+html body .content-wrapper .card {
+    background: var(--pr-surface);
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow) !important;
+}
+html body .content-wrapper .card.bg-light {
+    background: var(--pr-surface) !important;
+}
+html body .content-wrapper .card-header {
+    background: var(--pr-surface) !important;
+    color: var(--pr-ink) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    border-top-left-radius: var(--pr-radius) !important;
+    border-top-right-radius: var(--pr-radius) !important;
+    padding: .8rem 1.1rem;
+}
+html body .content-wrapper .card-header.p-2 {
+    padding: .5rem .75rem !important;
+}
+html body .content-wrapper .card-header .card-title {
+    color: var(--pr-ink) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+html body .content-wrapper .card-header .btn-tool {
+    color: var(--pr-muted) !important;
+}
+html body .content-wrapper .card-header .btn-tool:hover {
+    color: var(--pr-charcoal) !important;
+}
+/* Primary cards: a mint rule instead of a solid charcoal bar */
+html body .content-wrapper .card-primary:not(.card-outline) > .card-header,
+html body .content-wrapper .card-secondary:not(.card-outline) > .card-header {
+    background: var(--pr-surface) !important;
+    box-shadow: inset 0 3px 0 var(--pr-mint);
+}
+html body .content-wrapper .card-primary.card-outline {
+    border-top: 3px solid var(--pr-mint) !important;
+}
+html body .content-wrapper .card-footer {
+    background: #fafbfb !important;
+    border-top: 1px solid var(--pr-line) !important;
+    border-bottom-left-radius: var(--pr-radius) !important;
+    border-bottom-right-radius: var(--pr-radius) !important;
+}
+html body .content-wrapper .card-header.hover:hover {
+    background: #f8faf9 !important;
+}
+
+/* Tab pills in content (profile, building pages): light segmented control */
+html body .content-wrapper .nav-pills {
+    background: #eef1f0 !important;
+    padding: 4px !important;
+    border-radius: var(--pr-radius-sm) !important;
+    display: inline-flex;
+    flex-wrap: wrap;
+}
+html body .content-wrapper .nav-pills .nav-link {
+    border-radius: 6px !important;
+    color: var(--pr-slate) !important;
+    background: transparent !important;
+    font-weight: 500 !important;
+}
+html body .content-wrapper .nav-pills .nav-link:hover:not(.active) {
+    color: var(--pr-ink) !important;
+    background: rgba(255, 255, 255, .6) !important;
+}
+html body .content-wrapper .nav-pills .nav-link.active {
+    background: var(--pr-surface) !important;
+    color: var(--pr-ink) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(31, 38, 36, .12) !important;
+}
+html body .content-wrapper .nav-tabs {
+    border-bottom: 1px solid var(--pr-line) !important;
+}
+html body .content-wrapper .nav-tabs .nav-link {
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    background: transparent !important;
+    color: var(--pr-slate) !important;
+}
+html body .content-wrapper .nav-tabs .nav-link.active {
+    color: var(--pr-ink) !important;
+    border-bottom-color: var(--pr-mint) !important;
+    font-weight: 600;
+}
+
+/* ---------- KPI boxes ---------- */
+html body .content-wrapper .info-box {
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow) !important;
+    min-height: 84px;
+    padding: .75rem;
+}
+html body .content-wrapper .info-box .info-box-icon {
+    border-radius: var(--pr-radius-sm) !important;
+    box-shadow: none !important;
+    background: var(--pr-canvas) !important;
+    color: var(--pr-charcoal) !important;
+    font-size: 1.35rem !important;
+}
+html body .content-wrapper .info-box .info-box-icon.bg-danger { background: var(--pr-danger-soft) !important; color: var(--pr-danger) !important; }
+html body .content-wrapper .info-box .info-box-icon.bg-warning { background: var(--pr-warning-soft) !important; color: var(--pr-warning) !important; }
+html body .content-wrapper .info-box .info-box-icon.bg-success { background: var(--pr-mint-soft) !important; color: var(--pr-mint-ink) !important; }
+html body .content-wrapper .info-box .info-box-icon.bg-info { background: var(--pr-info-soft) !important; color: var(--pr-info) !important; }
+html body .content-wrapper .info-box-text {
+    color: var(--pr-muted);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+html body .content-wrapper .info-box-number {
+    color: var(--pr-ink);
+    font-size: 1.5rem;
+    font-weight: 650 !important;
+}
+html body .content-wrapper .small-box {
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow) !important;
+    overflow: hidden;
+}
+
+/* ---------- Tables (styling only; no layout that DataTables measures) ---------- */
+html body .content-wrapper .table {
+    color: var(--pr-ink);
+}
+html body .content-wrapper .table thead th,
+html body .content-wrapper table.dataTable thead th {
+    background: #f6f8f7 !important;
+    color: var(--pr-slate) !important;
+    font-size: .74rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-top: 0 !important;
+    border-bottom: 1px solid var(--pr-line-strong) !important;
+    white-space: nowrap;
+}
+html body .content-wrapper .table-bordered,
+html body .content-wrapper .table-bordered td,
+html body .content-wrapper .table-bordered th {
+    border-color: var(--pr-line) !important;
+}
+html body .content-wrapper .table td {
+    border-top: 1px solid var(--pr-line) !important;
+    vertical-align: middle;
+}
+html body .content-wrapper .table-striped tbody tr:nth-of-type(odd) {
+    background: #fafbfa !important;
+}
+html body .content-wrapper .table-hover tbody tr:hover,
+html body .content-wrapper table.dataTable tbody tr:hover {
+    background: #f1f6f0 !important;
+}
+html body .content-wrapper .table-responsive {
+    border-radius: var(--pr-radius-sm);
+}
+html body .content-wrapper .dataTables_wrapper .dataTables_filter input,
+html body .content-wrapper .dataTables_wrapper .dataTables_length select {
+    border: 1px solid var(--pr-line-strong) !important;
+    border-radius: var(--pr-radius-sm) !important;
+    padding: .3rem .6rem;
+}
+html body .content-wrapper .dataTables_wrapper .dataTables_info {
+    color: var(--pr-muted);
+    font-size: .82rem;
+}
+html body .content-wrapper .page-item .page-link {
+    border-color: var(--pr-line) !important;
+    color: var(--pr-slate) !important;
+}
+html body .content-wrapper .page-item.active .page-link {
+    background: var(--pr-charcoal) !important;
+    border-color: var(--pr-charcoal) !important;
+    color: #fff !important;
+}
+
+/* ---------- Buttons ---------- */
+html body .btn {
+    border-radius: var(--pr-radius-sm) !important;
+    font-weight: 500;
+}
+html body .btn-primary,
+html body .btn-pbs-primary {
+    background: var(--pr-charcoal) !important;
+    border-color: var(--pr-charcoal) !important;
+    color: #fff !important;
+}
+html body .btn-primary:hover,
+html body .btn-pbs-primary:hover {
+    background: var(--pr-charcoal-2) !important;
+    border-color: var(--pr-charcoal-2) !important;
+}
+html body .content-wrapper .btn-secondary {
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line-strong) !important;
+    color: var(--pr-charcoal) !important;
+}
+html body .content-wrapper .btn-secondary:hover {
+    background: #f3f6f5 !important;
+    border-color: var(--pr-muted) !important;
+}
+html body .btn-success { background: var(--pr-mint) !important; border-color: var(--pr-mint) !important; color: #fff !important; }
+html body .btn-danger { background: var(--pr-danger) !important; border-color: var(--pr-danger) !important; color: #fff !important; }
+
+/* ---------- Badges: soft tinted pills ---------- */
+html body .content-wrapper .badge {
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    padding: .28em .65em !important;
+    letter-spacing: .01em;
+}
+html body .content-wrapper .badge-success,
+html body .content-wrapper .badge.bg-success { background: var(--pr-mint-soft) !important; color: var(--pr-mint-ink) !important; }
+html body .content-wrapper .badge-danger,
+html body .content-wrapper .badge.bg-danger { background: var(--pr-danger-soft) !important; color: var(--pr-danger) !important; }
+html body .content-wrapper .badge-warning,
+html body .content-wrapper .badge.bg-warning,
+html body .content-wrapper .badge.bg-gradient-orange { background: var(--pr-warning-soft) !important; color: var(--pr-warning) !important; }
+html body .content-wrapper .badge-info,
+html body .content-wrapper .badge.bg-info { background: var(--pr-info-soft) !important; color: var(--pr-info) !important; }
+html body .content-wrapper .badge-secondary,
+html body .content-wrapper .badge.bg-dark { background: #eceff0 !important; color: var(--pr-charcoal) !important; }
+
+/* ---------- Forms ---------- */
+html body .content-wrapper .form-control,
+html body .content-wrapper .custom-select {
+    border: 1px solid var(--pr-line-strong) !important;
+    border-radius: var(--pr-radius-sm) !important;
+    color: var(--pr-ink);
+}
+html body .content-wrapper .form-control:focus,
+html body .content-wrapper .custom-select:focus {
+    border-color: var(--pr-mint) !important;
+    box-shadow: 0 0 0 3px rgba(110, 166, 101, .2) !important;
+}
+html body .content-wrapper .form-group label,
+html body .content-wrapper label {
+    color: var(--pr-charcoal) !important;
+    font-weight: 500 !important;
+    font-size: .86rem;
+}
+
+/* ---------- Alerts & modals ---------- */
+html body .content-wrapper .alert {
+    border-radius: var(--pr-radius) !important;
+    border: 1px solid transparent;
+}
+html body .modal-content {
+    border: 0 !important;
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow-lg) !important;
+}
+html body .modal-header {
+    border-bottom: 1px solid var(--pr-line) !important;
+}
+
+/* ---------- Footer ---------- */
+html body .main-footer {
+    background: var(--pr-surface) !important;
+    border-top: 1px solid var(--pr-line) !important;
+    color: var(--pr-muted) !important;
+    font-size: .8rem;
+}
+html body .main-footer a,
+html body .main-footer a.text-muted {
+    color: var(--pr-slate) !important;
+}
+html body .main-footer a:hover,
+html body .main-footer a.text-muted:hover {
+    color: var(--pr-charcoal) !important;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+    html body .content-header h1,
+    html body .content-header .m-0 { font-size: 1.25rem !important; }
+    html body .content-wrapper .card-header { padding: .7rem .85rem; }
+    html body .content-wrapper .info-box-number { font-size: 1.25rem; }
+}
