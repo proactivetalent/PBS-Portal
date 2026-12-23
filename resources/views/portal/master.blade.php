@@ -99,7 +99,9 @@
         }
     </style>
     {{-- Portal refresh, phase 1: presentation only. Remove this line to roll back. --}}
-    <link rel="stylesheet" href="{{ asset('css/portal-refresh.css') }}?v=20261223j">
+    <link rel="stylesheet" href="{{ asset('css/portal-refresh.css') }}?v=20261223k">
+    {{-- Colour-coded status labels in tables (presentation only). Remove to turn off. --}}
+    <script src="{{ asset('js/portal-refresh.js') }}?v=20261223k" defer></script>
 
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-563Q5G8V"
