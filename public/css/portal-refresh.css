@@ -1064,3 +1064,33 @@ html body .content-wrapper .pr-st-alert { background: var(--pr-danger-soft); col
 html body .content-wrapper .pr-st-warn { background: var(--pr-warning-soft); color: var(--pr-warning); }
 html body .content-wrapper .pr-st-ok { background: var(--pr-mint-soft); color: var(--pr-mint-ink); }
 html body .content-wrapper .pr-st-neutral { background: #eef1f0; color: var(--pr-slate); }
+
+/* =====================================================================
+ * Admin screens (users, roles, activity log, sync)
+ * ===================================================================== */
+/* Card headers that use a Bootstrap colour as a signal keep it, readably */
+html body .content-wrapper .card-header.bg-danger,
+html body .content-wrapper .card-header.bg-danger * { background-color: var(--pr-danger-soft) !important; color: var(--pr-danger) !important; }
+html body .content-wrapper .card-header.bg-warning,
+html body .content-wrapper .card-header.bg-warning * { background-color: var(--pr-warning-soft) !important; color: var(--pr-warning) !important; }
+html body .content-wrapper .card-header.bg-success,
+html body .content-wrapper .card-header.bg-success * { background-color: var(--pr-mint-soft) !important; color: var(--pr-mint-ink) !important; }
+html body .content-wrapper .card-header.bg-danger *,
+html body .content-wrapper .card-header.bg-warning *,
+html body .content-wrapper .card-header.bg-success * { background-color: transparent !important; }
+/* Users table: compact action buttons */
+html body .content-wrapper .users-table .btn-sm,
+html body .content-wrapper .data-table .btn-sm {
+    padding: .2rem .55rem;
+}
+/* pbs-theme.css forces every icon to `color: inherit !important`, which wiped
+   out the inline green/red status icons (sync page, older views). Restore them. */
+html body .content-wrapper i[style*="color: green"],
+html body .content-wrapper i[style*="color:green"] { color: var(--pr-mint) !important; }
+html body .content-wrapper i[style*="color: red"],
+html body .content-wrapper i[style*="color:red"],
+html body .content-wrapper i[style*="color: darkred"] { color: var(--pr-danger) !important; }
+html body .content-wrapper i[style*="color: orange"] { color: var(--pr-warning) !important; }
+/* Info / warning buttons: readable text on their fill */
+html body .btn-info { background: var(--pr-info) !important; border-color: var(--pr-info) !important; color: #fff !important; }
+html body .btn-warning { background: #f0b429 !important; border-color: #f0b429 !important; color: var(--pr-ink) !important; }

@@ -6,7 +6,7 @@
 @section('plugins.Knob', true)
 
 @section('content_header')
-    <h1 class="m-0 text-dark"><i class="fas fa-fw fa-sync"></i> Data Sync</h1>
+    @include('portal.partials.page-header', ['eyebrow' => 'Admin', 'title' => 'Data Sync', 'subtitle' => 'When each NYC Open Data source last updated, and whether the portal has caught up with it.'])
 @stop
 
 @section('content')
