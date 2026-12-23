@@ -27,8 +27,8 @@ use Illuminate\Support\Facades\Log;
  *    or after the expired one's expiration date (it was renewed).
  *  - Member reminder settings respected: "app" = portal only, no email.
  *    Members with no saved setting keep getting reminders as before.
- *    Per-agency flags are ignored until the settings screen offers them
- *    (config alerts.respect_agency_flags).
+ *    Per-agency flags count only where the member chose them in Settings
+ *    (agency_flags_set_at); older rows keep every agency on.
  *  - One reminder per member per item per day; capped per member per run.
  *  - --dry-run lists what would be sent and sends nothing.
  */
@@ -140,9 +140,8 @@ class SendReminders extends Command
         $pref = $this->settings->get($user->id);
         $channels = ['mail', 'database'];
         if ($pref) {
-            // Agency flags are not member-chosen yet (the checkboxes are hidden
-            // in settings), so only the email/app choice is honoured here.
-            if ($flag && config('alerts.respect_agency_flags') && !$pref->{$flag}) {
+            // Agency flags count only where the member chose them in Settings.
+            if ($flag && config('alerts.respect_agency_flags') && $pref->agency_flags_set_at && !$pref->{$flag}) {
                 return; // member turned these reminders off
             }
             if ($pref->sent_by === 'app') {

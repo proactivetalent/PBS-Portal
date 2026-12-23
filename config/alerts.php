@@ -45,11 +45,10 @@ return [
 
     'from_name' => env('ALERTS_FROM_NAME', 'PBS Alerts'),
 
-    // Honour the per-agency on/off flags in user_notify_settings. Keep false
-    // until the settings screen shows those checkboxes again: today the flags
-    // were never chosen by members (the screen posts the string "false", which
-    // PHP casts to true, and rows created on first visit use the DB default).
-    'respect_agency_flags' => (bool) env('ALERTS_RESPECT_AGENCY_FLAGS', false),
+    // Honour per-agency on/off flags in user_notify_settings / user_reminder_settings,
+    // but only on rows where the member chose them in Settings
+    // (agency_flags_set_at is set). Older rows carry flags nobody picked.
+'respect_agency_flags' => (bool) env('ALERTS_RESPECT_AGENCY_FLAGS', true),
 
     /*
     | Per dataset: label shown in emails, agency, the member setting flag that

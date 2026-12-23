@@ -156,11 +156,11 @@ class AlertDispatcher
                 if (!(($e->bin && isset($myBins[$e->bin])) || ($e->bbl && isset($myBbls[$e->bbl])))) {
                     return false;
                 }
-                // Per-agency opt-outs are only honoured when config says the
-                // portal lets members set them. The agency checkboxes have been
-                // hidden in the settings screen, so the stored flags were never
-                // chosen by members and must not silence alerts.
-                if (config('alerts.respect_agency_flags') && $pref && $e->flag && isset($pref->{$e->flag}) && !$pref->{$e->flag}) {
+                // Per-agency opt-outs count only where the member actually chose
+                // them in Settings (agency_flags_set_at). Older rows carry flags
+                // nobody picked, so they never silence alerts.
+                if (config('alerts.respect_agency_flags') && $pref && $pref->agency_flags_set_at
+                    && $e->flag && isset($pref->{$e->flag}) && !$pref->{$e->flag}) {
                     return false; // member turned this agency off
                 }
                 return true;

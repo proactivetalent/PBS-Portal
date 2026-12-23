@@ -1029,3 +1029,23 @@ html body .content-wrapper td .row > form {
 html body .content-wrapper .card-header.d-flex::after {
     display: none;
 }
+/* Agency checkboxes in Settings */
+html body .content-wrapper #notificationgroup .custom-control,
+html body .content-wrapper #remindergroup .custom-control {
+    background: #f6f8f7;
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-radius-sm);
+    padding: .4rem .8rem .4rem 2.1rem;
+    margin: 0 .4rem .5rem 0;
+}
+html body .content-wrapper #notificationgroup .custom-control-input:disabled ~ .custom-control-label,
+html body .content-wrapper #remindergroup .custom-control-input:disabled ~ .custom-control-label {
+    color: var(--pr-slate) !important;
+}
+html body .content-wrapper .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: var(--pr-charcoal) !important;
+    border-color: var(--pr-charcoal) !important;
+}
+html body .content-wrapper .custom-control-input:focus ~ .custom-control-label::before {
+    box-shadow: 0 0 0 3px rgba(110, 166, 101, .25) !important;
+}
