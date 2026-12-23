@@ -393,70 +393,72 @@
                                                         @endif
                                                         <hr>
                                                         <br/>
-                                                        {{--                                                        <div id="notificationgroup">--}}
-                                                        {{--                                                            <!-- Default inline 1-->--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
-                                                        {{--                                                                <input type="checkbox" name="dobnotification"--}}
-                                                        {{--                                                                       class="custom-control-input"--}}
-                                                        {{--                                                                       id="dobnotification" disabled {{$user->notifySettings->dob?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="dobnotification">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-city"></i>--}}
-                                                        {{--                                                                        DOB</strong></label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <strong class="d-block mt-3">Include alerts from these agencies</strong>
+                                                        <p class="small text-muted mb-2">Click "Change" to edit, then save. Unticked agencies are left out of your emails.</p>
+                                                        <div id="notificationgroup">
+                                                        <!-- Default inline 1-->
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
+                                                        <input type="checkbox" name="dobnotification"
+                                                        class="custom-control-input"
+                                                        id="dobnotification" disabled {{(!$user->notifySettings->agency_flags_set_at || $user->notifySettings->dob)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="dobnotification">
+                                                        <strong><i class="fas fa-city"></i>
+                                                        DOB</strong></label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="ecbnotification" name="ecbnotification"--}}
-                                                        {{--                                                                       disabled {{$user->notifySettings->ecb?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="ecbnotification">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-pencil-ruler"></i>--}}
-                                                        {{--                                                                        ECB</strong></label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="ecbnotification" name="ecbnotification"
+                                                        disabled {{(!$user->notifySettings->agency_flags_set_at || $user->notifySettings->ecb)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="ecbnotification">
+                                                        <strong><i class="fas fa-pencil-ruler"></i>
+                                                        ECB</strong></label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="fdnynotification" name="fdnynotification"--}}
-                                                        {{--                                                                       disabled {{$user->notifySettings->fdny?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="fdnynotification">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-fire-alt mr-1"></i>--}}
-                                                        {{--                                                                        FDNY</strong> </label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="fdnynotification" name="fdnynotification"
+                                                        disabled {{(!$user->notifySettings->agency_flags_set_at || $user->notifySettings->fdny)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="fdnynotification">
+                                                        <strong><i class="fas fa-fire-alt mr-1"></i>
+                                                        FDNY</strong> </label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="hpdnotification" name="hpdnotification"--}}
-                                                        {{--                                                                       disabled {{$user->notifySettings->hpd?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="hpdnotification">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-house-damage"></i>--}}
-                                                        {{--                                                                        HPD</strong>--}}
-                                                        {{--                                                                </label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="hpdnotification" name="hpdnotification"
+                                                        disabled {{(!$user->notifySettings->agency_flags_set_at || $user->notifySettings->hpd)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="hpdnotification">
+                                                        <strong><i class="fas fa-house-damage"></i>
+                                                        HPD</strong>
+                                                        </label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="inspectionnotification"--}}
-                                                        {{--                                                                       name="inspectionnotification" disabled {{$user->notifySettings->inspections?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="inspectionnotification">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-fw fa-check"></i>--}}
-                                                        {{--                                                                        Inspections</strong></label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="inspectionnotification"
+                                                        name="inspectionnotification" disabled {{(!$user->notifySettings->agency_flags_set_at || $user->notifySettings->inspections)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="inspectionnotification">
+                                                        <strong><i class="fas fa-fw fa-check"></i>
+                                                        Inspections</strong></label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="permitsnotification"--}}
-                                                        {{--                                                                       name="permitsnotification" disabled {{$user->notifySettings->permits?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="permitsnotification">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-stream"></i>--}}
-                                                        {{--                                                                        Permits</strong>--}}
-                                                        {{--                                                                </label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                        </div>--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="permitsnotification"
+                                                        name="permitsnotification" disabled {{(!$user->notifySettings->agency_flags_set_at || $user->notifySettings->permits)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="permitsnotification">
+                                                        <strong><i class="fas fa-stream"></i>
+                                                        Permits</strong>
+                                                        </label>
+                                                        </div>
+                                                        </div>
                                                     </div>
                                                     <button id="editnotifications"
                                                             class="btn btn-secondary btn-block"><b>Change alert settings</b></button>
@@ -501,67 +503,69 @@
                                                         </ul>
                                                         <hr>
                                                         <br/>
-                                                        {{--                                                        <div id="remindergroup">--}}
-                                                        {{--                                                            <!-- Default inline 1-->--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
-                                                        {{--                                                                <input type="checkbox" name="dobreminder"--}}
-                                                        {{--                                                                       class="custom-control-input"--}}
-                                                        {{--                                                                       id="dobreminder" disabled {{$user->reminderSettings->dob?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="dobreminder">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-city"></i>--}}
-                                                        {{--                                                                        DOB</strong></label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <strong class="d-block mt-3">Send reminders for these agencies</strong>
+                                                        <p class="small text-muted mb-2">Click "Change" to edit, then save. Unticked agencies are left out of your emails.</p>
+                                                        <div id="remindergroup">
+                                                        <!-- Default inline 1-->
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
+                                                        <input type="checkbox" name="dobreminder"
+                                                        class="custom-control-input"
+                                                        id="dobreminder" disabled {{(!$user->reminderSettings->agency_flags_set_at || $user->reminderSettings->dob)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="dobreminder">
+                                                        <strong><i class="fas fa-city"></i>
+                                                        DOB</strong></label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="ecbreminder" name="ecbreminder" disabled {{$user->reminderSettings->ecb?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="ecbreminder">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-pencil-ruler"></i>--}}
-                                                        {{--                                                                        ECB</strong></label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="ecbreminder" name="ecbreminder" disabled {{(!$user->reminderSettings->agency_flags_set_at || $user->reminderSettings->ecb)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="ecbreminder">
+                                                        <strong><i class="fas fa-pencil-ruler"></i>
+                                                        ECB</strong></label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="fdnyreminder" name="fdnyreminder" disabled {{$user->reminderSettings->fdny?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="fdnyreminder">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-fire-alt mr-1"></i>--}}
-                                                        {{--                                                                        FDNY</strong> </label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="fdnyreminder" name="fdnyreminder" disabled {{(!$user->reminderSettings->agency_flags_set_at || $user->reminderSettings->fdny)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="fdnyreminder">
+                                                        <strong><i class="fas fa-fire-alt mr-1"></i>
+                                                        FDNY</strong> </label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="hpdreminder" name="hpdreminder" disabled {{$user->reminderSettings->hpd?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="hpdreminder">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-house-damage"></i>--}}
-                                                        {{--                                                                        HPD</strong>--}}
-                                                        {{--                                                                </label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="hpdreminder" name="hpdreminder" disabled {{(!$user->reminderSettings->agency_flags_set_at || $user->reminderSettings->hpd)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="hpdreminder">
+                                                        <strong><i class="fas fa-house-damage"></i>
+                                                        HPD</strong>
+                                                        </label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="inspectionreminder"--}}
-                                                        {{--                                                                       name="inspectionreminder" disabled {{$user->reminderSettings->inspections?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="inspectionreminder">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-fw fa-check"></i>--}}
-                                                        {{--                                                                        Inspections</strong></label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                            <div class="custom-control custom-checkbox custom-control-inline">--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="inspectionreminder"
+                                                        name="inspectionreminder" disabled {{(!$user->reminderSettings->agency_flags_set_at || $user->reminderSettings->inspections)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="inspectionreminder">
+                                                        <strong><i class="fas fa-fw fa-check"></i>
+                                                        Inspections</strong></label>
+                                                        </div>
+                                                        <div class="custom-control custom-checkbox custom-control-inline">
 
-                                                        {{--                                                                <input type="checkbox" class="custom-control-input"--}}
-                                                        {{--                                                                       id="permitsreminder"--}}
-                                                        {{--                                                                       name="permitsreminder" disabled {{$user->reminderSettings->permits?"checked":""}}>--}}
-                                                        {{--                                                                <label class="custom-control-label"--}}
-                                                        {{--                                                                       for="permitsreminder">--}}
-                                                        {{--                                                                    <strong><i class="fas fa-stream"></i>--}}
-                                                        {{--                                                                        Permits</strong>--}}
-                                                        {{--                                                                </label>--}}
-                                                        {{--                                                            </div>--}}
-                                                        {{--                                                        </div>--}}
+                                                        <input type="checkbox" class="custom-control-input"
+                                                        id="permitsreminder"
+                                                        name="permitsreminder" disabled {{(!$user->reminderSettings->agency_flags_set_at || $user->reminderSettings->permits)?"checked":""}}>
+                                                        <label class="custom-control-label"
+                                                        for="permitsreminder">
+                                                        <strong><i class="fas fa-stream"></i>
+                                                        Permits</strong>
+                                                        </label>
+                                                        </div>
+                                                        </div>
                                                     </div>
                                                     <button id="editreminders"
                                                             class="btn btn-secondary btn-block"><b>Change reminder settings</b></button>

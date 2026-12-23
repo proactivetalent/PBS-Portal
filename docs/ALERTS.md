@@ -12,7 +12,7 @@ Replaces the old `mail:sendalerts` bulk sender (paused since 2026-10-14).
 - **Members who never picked a setting** get the digest only.
 - **Settings are respected.**
   - "App only" gets no email.
-  - Per-agency on/off flags (DOB, ECB, FDNY, HPD, inspections, permits) are **ignored for now** (`ALERTS_RESPECT_AGENCY_FLAGS=false`). The settings screen hides those checkboxes, so the stored values were never chosen by members: the screen posts the text "false", which the server stores as true, and rows created on a first dashboard visit use the database default. Turn the flag on only after the checkboxes are back in the settings screen. The same switch controls the daily reminders.
+  - Per-agency choices (DOB, ECB, FDNY, HPD, inspections, permits) count only for members who saved them in Settings after this change (`agency_flags_set_at` is set). Older rows keep every agency on, because those flags were never really chosen (the old screen hid the checkboxes and saved the text "false" as true). Needs migration `2026_12_23_000002` (or `database/sql/agency_flags_set_at.sql`). `ALERTS_RESPECT_AGENCY_FLAGS=false` turns per-agency choices off entirely; the same switch covers the daily reminders.
 - **Every email has a "Stop alert emails" link** and a one-click unsubscribe header. Unsubscribing sets the member to app-only; nothing else changes.
 
 ## Guards against over-sending

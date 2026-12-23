@@ -143,9 +143,7 @@ class SettingsController extends Controller
         $data = $request->only(['sent_by', 'dob', 'ecb', 'fdny', 'hpd', 'inspections', 'permits']);
         // If no sent_by provided, keep existing or default to empty string
         $sentBy = $data['sent_by'] ?? ($current->sent_by ?? '');
-        foreach (['dob','ecb','fdny','hpd','inspections','permits'] as $flag) {
-            $data[$flag] = isset($data[$flag]) ? (bool) $data[$flag] : false;
-        }
+        $data = $this->normalizeAgencyFlags($request, $data);
         $data['sent_by'] = $sentBy;
         $setting = $user->notifySettings()->updateOrCreate(['user_id' => $user->id], $data);
 
@@ -167,9 +165,7 @@ class SettingsController extends Controller
         $data = $request->only(['sent_by', 'dob', 'ecb', 'fdny', 'hpd', 'inspections', 'permits']);
         // If no sent_by provided, keep existing or default to empty string
         $sentBy = $data['sent_by'] ?? ($currentRem->sent_by ?? '');
-        foreach (['dob','ecb','fdny','hpd','inspections','permits'] as $flag) {
-            $data[$flag] = isset($data[$flag]) ? (bool) $data[$flag] : false;
-        }
+        $data = $this->normalizeAgencyFlags($request, $data);
         $data['sent_by'] = $sentBy;
         $setting = $user->reminderSettings()->updateOrCreate(['user_id' => $user->id], $data);
 
@@ -195,9 +191,7 @@ class SettingsController extends Controller
         
         // If no sent_by provided, keep existing or default to empty string
         $sentBy = $data['sent_by'] ?? ($current->sent_by ?? '');
-        foreach (['dob','ecb','fdny','hpd','inspections','permits'] as $flag) {
-            $data[$flag] = isset($data[$flag]) ? (bool) $data[$flag] : false;
-        }
+        $data = $this->normalizeAgencyFlags($request, $data);
         $data['sent_by'] = $sentBy;
         
         $user->notifySettings()->updateOrCreate(['user_id' => $user->id], $data);
@@ -221,9 +215,7 @@ class SettingsController extends Controller
         
         // If no sent_by provided, keep existing or default to empty string
         $sentBy = $data['sent_by'] ?? ($currentRem->sent_by ?? '');
-        foreach (['dob','ecb','fdny','hpd','inspections','permits'] as $flag) {
-            $data[$flag] = isset($data[$flag]) ? (bool) $data[$flag] : false;
-        }
+        $data = $this->normalizeAgencyFlags($request, $data);
         $data['sent_by'] = $sentBy;
         
         $user->reminderSettings()->updateOrCreate(['user_id' => $user->id], $data);
@@ -293,5 +285,44 @@ class SettingsController extends Controller
         $defaults = ['sent_by'=>'','dob'=>false,'ecb'=>false,'fdny'=>false,'hpd'=>false,'inspections'=>false,'permits'=>false];
         $settings = array_merge($defaults, $row);
         return response()->json(['success' => true, 'data' => $settings]);
+    }
+
+    /**
+     * Agency on/off flags. The settings screen posts the strings "true"/"false"
+     * and PHP's (bool) cast turns "false" into true, so parse them properly.
+     * When the request actually carries the flags, record that the member chose
+     * them (agency_flags_set_at); alerts and reminders only honour flags on rows
+     * where that is set. A request with no flags (e.g. only sent_by) leaves the
+     * stored flags as they are.
+     */
+    private function normalizeAgencyFlags(Request $request, array $data): array
+    {
+        $flags = ['dob', 'ecb', 'fdny', 'hpd', 'inspections', 'permits'];
+        $sent = false;
+        foreach ($flags as $flag) {
+            if ($request->has($flag)) {
+                $sent = true;
+                $data[$flag] = filter_var($request->input($flag), FILTER_VALIDATE_BOOLEAN);
+            } else {
+                unset($data[$flag]);
+            }
+        }
+        if ($sent) {
+            // Any flag not sent alongside the others counts as off.
+            foreach ($flags as $flag) {
+                $data[$flag] = $data[$flag] ?? false;
+            }
+            // Only once the column exists (migration 2026_12_23_000002), so saving
+            // settings keeps working if code is deployed before the migration.
+            static $hasColumn = null;
+            if ($hasColumn === null) {
+                $hasColumn = \Illuminate\Support\Facades\Schema::hasColumn('user_notify_settings', 'agency_flags_set_at')
+                    && \Illuminate\Support\Facades\Schema::hasColumn('user_reminder_settings', 'agency_flags_set_at');
+            }
+            if ($hasColumn) {
+                $data['agency_flags_set_at'] = now();
+            }
+        }
+        return $data;
     }
 }
