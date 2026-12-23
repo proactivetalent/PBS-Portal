@@ -25,6 +25,7 @@ class VerifyCsrfToken extends Middleware
         'api/*',
         'pbs/public/api/*',
         'stripe/*',
+        'portal/alerts/unsubscribe/*', // signed URL; mail apps' one-click unsubscribe can't send a CSRF token
     ];
 
     /**

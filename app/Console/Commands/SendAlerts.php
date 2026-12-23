@@ -19,7 +19,7 @@ class SendAlerts extends Command
      *
      * @var string
      */
-    protected $signature = 'mail:sendalerts {currentprops}';
+    protected $signature = 'mail:sendalerts {currentprops} {--legacy-confirmed : Run the old bulk sender anyway}';
 
     /**
      * The console command description.
@@ -46,6 +46,14 @@ class SendAlerts extends Command
      */
     public function handle()
     {
+        // Retired 2026-12: this sends everything in alert_collector at once,
+        // which is what caused the alert spam. Use alerts:digest / alerts:instant.
+        if (!$this->option('legacy-confirmed')) {
+            $this->error('mail:sendalerts is retired (it would email the whole alert backlog). Use alerts:digest and alerts:instant.');
+            Log::warning('Blocked a run of the retired mail:sendalerts command.');
+            return 1;
+        }
+
         $currentprops = $this->argument('currentprops');
         $totalCount = DB::table('alert_collector')->count();
         Log::debug("Send Alerts Started : " . now() . " Total Alert : " . $totalCount);

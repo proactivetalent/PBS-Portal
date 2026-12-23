@@ -117,6 +117,11 @@ abstract class ODataModel extends Model
         }
     }
 
+    public function getNotifiables(): array
+    {
+        return $this->notifiables;
+    }
+
     public function shouldNotify($changes)
     {
         if ($changes)

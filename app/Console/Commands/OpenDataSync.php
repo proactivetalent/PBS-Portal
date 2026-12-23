@@ -73,6 +73,7 @@ class OpenDataSync extends Command
     public function handle()
     {
         $force = (bool)$this->option('force');
+        $syncStartedAt = now();
         Log::debug("Open Data Sync Started : " . now());
 
         ini_set('memory_limit', '4096M');
@@ -136,6 +137,11 @@ class OpenDataSync extends Command
         }
 
 //        dispatch(new SendSummary($users,$syncstart))->onQueue('oDataSync');
+
+        // Runs after this sync's record jobs (same queue): marks buildings
+        // whose first full sync is done. Replaces the sync_at update that
+        // only happened inside the old mail:sendalerts command.
+        dispatch(new \App\Jobs\MarkPropertiesSynced($syncStartedAt))->onQueue('oDataSync');
         Log::info('Open Data Sync Bitti : ' . now());
     }
 }

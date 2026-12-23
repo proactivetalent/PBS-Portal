@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\ODataModel;
+use App\Alerts\AlertRecorder;
 use Illuminate\Support\Facades\DB;
 use jeremykenedy\LaravelLogger\App\Http\Traits\ActivityLogger;
 
@@ -20,14 +21,19 @@ class AlertObserver
     {
 //        Log::debug('create : ' . $oDataModel->toJson());
 
-        DB::insert('insert into alert_collector (bin, bbl,dataset,dirty,original_data,dirty_data) values (?, ?,?,?,?,?)',
-            [$oDataModel->bin,
-                $oDataModel->bbl,
-                $oDataModel->getMorphClass(),
-                false,
-                json_encode($oDataModel),
-                null,
-            ]);
+        AlertRecorder::record($oDataModel, 'new');
+
+        // Legacy table, only read by the old mail:sendalerts command.
+        if (config('alerts.legacy_collector')) {
+            DB::insert('insert into alert_collector (bin, bbl,dataset,dirty,original_data,dirty_data) values (?, ?,?,?,?,?)',
+                [$oDataModel->bin,
+                    $oDataModel->bbl,
+                    $oDataModel->getMorphClass(),
+                    false,
+                    json_encode($oDataModel),
+                    null,
+                ]);
+        }
 
         $this->activity("New alert created on " . $oDataModel->getMorphClass(), json_encode($oDataModel));
     }
@@ -51,14 +57,20 @@ class AlertObserver
                 $dirty[$attr] = $oDataModel->getOriginal($attr);
             }
 
-            DB::insert('insert into alert_collector (bin, bbl,dataset,dirty,original_data,dirty_data) values (?, ?,?,?,?,?)',
-                [$oDataModel->bin,
-                    $oDataModel->bbl,
-                    $oDataModel->getMorphClass(),
-                    $oDataModel->isDirty(),
-                    json_encode($oDataModel),
-                    json_encode($dirty),
-                ]);
+            // Only the notifiable fields that changed, with their old values.
+            $changed = array_intersect_key($dirty, array_flip($oDataModel->getNotifiables()));
+            AlertRecorder::record($oDataModel, 'updated', $changed);
+
+            if (config('alerts.legacy_collector')) {
+                DB::insert('insert into alert_collector (bin, bbl,dataset,dirty,original_data,dirty_data) values (?, ?,?,?,?,?)',
+                    [$oDataModel->bin,
+                        $oDataModel->bbl,
+                        $oDataModel->getMorphClass(),
+                        $oDataModel->isDirty(),
+                        json_encode($oDataModel),
+                        json_encode($dirty),
+                    ]);
+            }
             $this->activity("Updated fields on " . $oDataModel->getMorphClass() . " : " . json_encode($dirty), json_encode($oDataModel));
         }
 
