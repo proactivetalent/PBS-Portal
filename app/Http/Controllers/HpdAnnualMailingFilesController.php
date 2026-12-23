@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\HpdAnnualMailing;
 use App\Models\HpdAnnualMailingFiles;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class HpdAnnualMailingFilesController extends Controller
@@ -44,6 +45,8 @@ class HpdAnnualMailingFilesController extends Controller
             'file' => 'mimes:pdf'
         ]);
 
+        $this->authorizeMailing(HpdAnnualMailing::find($request->input('mailing_id')));
+
         $data = $request->only('mailing_id',
             'file_type',
             'description',
@@ -54,7 +57,9 @@ class HpdAnnualMailingFilesController extends Controller
             $data['file_url'] = $path;
         }
 
-        HpdAnnualMailing::find($data['mailing_id'])->files()->create($data);
+        $mailing = HpdAnnualMailing::find($data['mailing_id']);
+        $this->authorizeMailing($mailing);
+        $mailing->files()->create($data);
 
         return redirect()->route('hpdmailing.show',$data['mailing_id']);
 
@@ -102,10 +107,27 @@ class HpdAnnualMailingFilesController extends Controller
      */
     public function destroy(HpdAnnualMailingFiles $hpdmailingfile)
     {
+        $this->authorizeMailing(HpdAnnualMailing::find($hpdmailingfile->mailing_id));
         $mailingid = $hpdmailingfile->mailing_id;
         Storage::delete($hpdmailingfile->file_url);
         $hpdmailingfile->delete();
 
         return redirect()->route('hpdmailing.show',$mailingid);
+    }
+
+    /**
+     * SECURITY: HPD mailings hold tenant names, addresses and phone numbers.
+     * Only the owner of the mailing's property, or PBS staff (level 5+), may
+     * read or change one. The ownership check used to be commented out.
+     */
+    private function authorizeMailing($hpdmailing)
+    {
+        abort_if(!$hpdmailing, 404);
+        $user = Auth::user();
+        if ($user && method_exists($user, 'level') && $user->level() >= 5) {
+            return;
+        }
+        $owns = $user && $user->properties()->withoutAll()->whereKey($hpdmailing->property_id)->exists();
+        abort_unless($owns, 404);
     }
 }

@@ -35,3 +35,6 @@ Thumbs.db
 pbspostgr-202502122312.sql
 dataflow.txt
 composer.lock
+# Customer reports and uploads must never be committed
+/public/pdfstorage
+/storage/app/private

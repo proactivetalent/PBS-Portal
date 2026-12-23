@@ -102,7 +102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             
             <div class="register-link-container">
-                <a href="{{route('alerts')}}#alert" class="register-link">
+                <a href="{{ $register_url }}" class="register-link">
                     <span class="white">New Member?</span>&nbsp;
                     <span class="green">Register Here</span>
                 </a>

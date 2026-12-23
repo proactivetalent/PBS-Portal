@@ -156,6 +156,7 @@ class HpdAnnualMailingController extends Controller
      */
     public function show(HpdAnnualMailing $hpdmailing)
     {
+        $this->authorizeMailing($hpdmailing);
 //        $property= Auth::user()->properties()->withoutAll()->whereId($hpdmailing->property_id)->firstOrFail();
         return view('portal.hpdmailing.show')->withHpdAnnualMailing($hpdmailing);
     }
@@ -168,6 +169,7 @@ class HpdAnnualMailingController extends Controller
      */
     public function edit(HpdAnnualMailing $hpdmailing)
     {
+        $this->authorizeMailing($hpdmailing);
         return view('portal.hpdmailing.edit')->withHpdAnnualMailing($hpdmailing);
     }
 
@@ -180,6 +182,7 @@ class HpdAnnualMailingController extends Controller
      */
     public function update(Request $request, HpdAnnualMailing $hpdmailing)
     {
+        $this->authorizeMailing($hpdmailing);
         $request->validate([
             'inspection_type' => 'required',
             'apartment_number' => 'required|max:10',
@@ -289,6 +292,7 @@ class HpdAnnualMailingController extends Controller
      */
     public function destroy(HpdAnnualMailing $hpdmailing)
     {
+        $this->authorizeMailing($hpdmailing);
         $hpdmailing->delete();
 
         Session::flash('success', "Successfully deleted.");
@@ -299,6 +303,7 @@ class HpdAnnualMailingController extends Controller
 
     public function fileUpload(HpdAnnualMailing $hpdmailing)
     {
+        $this->authorizeMailing($hpdmailing);
         request()->validate([
                 'file_type' => 'required',
                 'description' => 'required',
@@ -315,5 +320,21 @@ class HpdAnnualMailingController extends Controller
         }
         $hpdmailing->files()->create($data);
         return redirect()->back();
+    }
+
+    /**
+     * SECURITY: HPD mailings hold tenant names, addresses and phone numbers.
+     * Only the owner of the mailing's property, or PBS staff (level 5+), may
+     * read or change one. The ownership check used to be commented out.
+     */
+    private function authorizeMailing($hpdmailing)
+    {
+        abort_if(!$hpdmailing, 404);
+        $user = Auth::user();
+        if ($user && method_exists($user, 'level') && $user->level() >= 5) {
+            return;
+        }
+        $owns = $user && $user->properties()->withoutAll()->whereKey($hpdmailing->property_id)->exists();
+        abort_unless($owns, 404);
     }
 }

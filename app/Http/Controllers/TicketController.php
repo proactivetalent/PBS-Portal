@@ -58,6 +58,8 @@ class TicketController extends Controller
         $htmlContent = $request->input('content');
         $plainText = strip_tags($htmlContent);
         $ticket->content = $plainText;
+        // Stored exactly as typed (no data loss); it is sanitized when shown,
+        // see vendor/ticketit/tickets/partials/ticket_body.blade.php.
         $ticket->html = $htmlContent;
         $ticket->category_id = $request->input('category_id');
         $ticket->priority_id = $request->input('priority_id');

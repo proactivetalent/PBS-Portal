@@ -30,6 +30,18 @@ return [
             'AutoFormat.AutoParagraph' => true,
             'AutoFormat.RemoveEmpty'   => true,
         ],
+        // Support tickets and comments (rendered to PBS staff). Wider than
+        // 'default' so headings, tables, links and pasted images still show;
+        // scripts, event handlers, iframes and javascript: URLs are removed.
+        'ticket' => [
+            'HTML.Doctype'             => 'HTML 4.01 Transitional',
+            'HTML.Allowed'             => 'div,b,strong,i,em,u,s,strike,sub,sup,a[href|title|target],ul,ol,li,p[style],br,hr,span[style],font[color|size|face],blockquote,pre,code,h1,h2,h3,h4,h5,h6,table[border|cellpadding|cellspacing|width],thead,tbody,tr,td[colspan|rowspan|style],th[colspan|rowspan|style],img[width|height|alt|src|style]',
+            'CSS.AllowedProperties'    => 'font,font-size,font-weight,font-style,font-family,text-decoration,padding-left,color,background-color,text-align,width,height,float,margin,margin-left,margin-right',
+            'URI.AllowedSchemes'       => ['http' => true, 'https' => true, 'mailto' => true, 'tel' => true, 'data' => true],
+            'Attr.AllowedFrameTargets' => ['_blank'],
+            'AutoFormat.AutoParagraph' => false,
+            'AutoFormat.RemoveEmpty'   => false,
+        ],
         'test'    => [
             'Attr.EnableID' => 'true',
         ],

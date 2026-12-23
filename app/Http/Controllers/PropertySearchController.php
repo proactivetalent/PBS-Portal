@@ -165,7 +165,30 @@ class PropertySearchController extends Controller
      */
     public function publicSearchProperties(Request $request)
     {
-        $query = \App\Models\Property::query();
+        // SECURITY: this route is public. It used to return every customer's
+        // property (owner id, dedicated-contact name/phone/address, photo and
+        // 31 eager-loaded datasets) when called with no filters. It now needs a
+        // filter, returns at most 25 rows, and only public address fields.
+        // No type rules on purpose: existing callers send boro and bin as
+        // numbers or strings (see API_README), and both must keep working.
+        $request->validate([
+            'house_number' => 'nullable|max:20',
+            'boro'         => 'nullable|max:20',
+            'stname'       => 'nullable|max:100',
+            'bin'          => 'nullable|max:20',
+        ]);
+
+        $hasFilter = $request->filled('bin')
+            || $request->filled('stname')
+            || ($request->filled('house_number') && $request->filled('boro'));
+        if (!$hasFilter) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Provide a BIN, a street name, or a house number and borough.',
+            ], 422);
+        }
+
+        $query = \App\Models\Property::query()->withoutAll();
 
         if ($request->filled('house_number')) {
             $query->where('house_number', $request->input('house_number'));
@@ -174,13 +197,27 @@ class PropertySearchController extends Controller
             $query->where('boro', $request->input('boro'));
         }
         if ($request->filled('stname')) {
-            $query->where('stname', 'ILIKE', '%' . $request->input('stname') . '%');
+            $term = addcslashes((string) $request->input('stname'), '%_\\');
+            $query->where('stname', 'ILIKE', '%' . $term . '%');
         }
         if ($request->filled('bin')) {
             $query->where('bin', $request->input('bin'));
         }
 
-        $results = $query->get();
+        // select() replaces the model's 31 default count subqueries; only()
+        // guarantees no other attribute (owner, contact, photo) is returned.
+        // 'id' kept so existing callers' response shape doesn't break; the
+        // owner (user_id), contact name/phone/address and photo are dropped.
+        $public = ['id', 'bin', 'bbl', 'boro', 'block', 'lot', 'house_number', 'stname', 'zipcode', 'lat', 'lng'];
+        $results = $query->select($public)
+            ->limit(200)
+            ->get()
+            ->map(function ($p) use ($public) {
+                return $p->only($public);
+            })
+            ->unique('bin')
+            ->take(25)
+            ->values();
 
         return response()->json([
             'success' => true,

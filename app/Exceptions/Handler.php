@@ -97,6 +97,23 @@ class Handler extends ExceptionHandler
             ], 233);
         }
 
+        // Login, logout and register now check the CSRF token again. If a
+        // form was left open past the session lifetime, send the person back
+        // to the form with a plain message instead of a "419 Page Expired" page.
+        if ($exception instanceof \Illuminate\Session\TokenMismatchException && !$request->expectsJson()) {
+            if ($request->is('portal/logout', 'logout')) {
+                // A stale logout form should still log the person out.
+                \Illuminate\Support\Facades\Auth::guard('web')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                return redirect()->route('login');
+            }
+
+            return redirect()->back()
+                ->withInput($request->except('password', 'password_confirmation', '_token'))
+                ->withErrors(['email' => 'Your session timed out. Please try again.']);
+        }
+
         return parent::render($request, $exception);
     }
 }
