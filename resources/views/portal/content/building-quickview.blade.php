@@ -92,7 +92,7 @@
 @endsection
 
 @section('content_header')
-    <h1 class="m-0 text-dark"><i class="fas fa-puzzle-piece"></i> Property Overview</h1>
+    @include('portal.partials.page-header', ['eyebrow' => 'Buildings', 'title' => 'Property Overview', 'subtitle' => 'Your buildings on the map, and what is active at each one.'])
 @stop
 
 
@@ -101,9 +101,12 @@
 
         <div class="col-12">
 
-            <div class="card">
-
-                <div class="card-body">
+            <div class="card pr-map-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-map-marker-alt mr-1"></i> Map</h3>
+                    <span class="pr-count float-right">{{ $user->properties->filter(fn($p) => $p->lat && $p->lng)->count() }} of {{ $user->properties->count() }} buildings mapped</span>
+                </div>
+                <div class="card-body p-0">
                     <div id="map_wrapper">
                         <div id="map_canvas" class="mapping"></div>
                     </div>
@@ -118,10 +121,10 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h31 class="card-title">
-                        <i class="far fa-chart-bar"></i>
-                        PROPERTY LIST
-                    </h31>
+                    <h3 class="card-title">
+                        <i class="far fa-chart-bar mr-1"></i>
+                        Compliance summary by building
+                    </h3>
 
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="collapse"><i
@@ -508,7 +511,7 @@
             // Custom icon for property markers
             var propertyIcon = L.divIcon({
                 className: 'custom-div-icon',
-                html: '<div style="background-color:#38403e;width:12px;height:12px;border-radius:50%;border:2px solid white;"></div>',
+                html: '<div style="background-color:#38403e;width:14px;height:14px;border-radius:50%;border:3px solid #6ea665;box-shadow:0 1px 3px rgba(0,0,0,.35);"></div>',
                 iconSize: [16, 16],
                 iconAnchor: [8, 8]
             });
@@ -524,7 +527,8 @@
             // Create popup content
             var popupContent = '<div class="info_content">' +
                 '<h3>{{$property->house_number}} {{$property->stname}}, {{\App\Helpers\Helper::getBoroName($property->boro)}}</h3>' +
-                '<p><img src="{{$property->image()}}" style="max-width:100px;height:auto;" alt="Property image for {{$property->getAddressOnlyWithHouseStreet()}} {{\App\Helpers\Helper::getBoroName($property->boro)}}"></p>' +
+                @if($property->photo)'<p><img src="{{$property->photo}}" style="max-width:100px;height:auto;" alt="Property image for {{$property->getAddressOnlyWithHouseStreet()}} {{\App\Helpers\Helper::getBoroName($property->boro)}}"></p>' +@endif
+                '<p><a href="{{route('singleBuildingProfile',['buildingid'=>$property->id])}}">Open building profile &rarr;</a></p>' +
                 '</div>';
             
             marker.bindPopup(popupContent);

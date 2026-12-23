@@ -662,3 +662,168 @@ html body .content-wrapper .box-profile .list-group-item a.float-right {
     font-weight: 650;
     font-variant-numeric: tabular-nums;
 }
+
+/* =====================================================================
+ * Phase 4 — property pages
+ * ===================================================================== */
+html body .pr-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+html body .pr-search {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 440px;
+}
+html body .pr-search i {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pr-muted);
+    font-size: .85rem;
+    z-index: 2;
+    pointer-events: none;
+}
+html body .content-wrapper .pr-search .form-control {
+    padding-left: 2.2rem !important;
+    height: 2.4rem;
+    background: var(--pr-surface);
+}
+html body .pr-count {
+    color: var(--pr-muted);
+    font-size: .82rem;
+    font-variant-numeric: tabular-nums;
+}
+html body .pr-building-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+html body a.pr-building {
+    position: relative;
+    display: flex;
+    gap: .9rem;
+    align-items: stretch;
+    background: var(--pr-surface);
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-radius);
+    box-shadow: var(--pr-shadow);
+    padding: .75rem;
+    color: var(--pr-ink) !important;
+    text-decoration: none !important;
+    transition: border-color .12s ease, box-shadow .12s ease;
+}
+html body a.pr-building:hover {
+    border-color: var(--pr-line-strong);
+    box-shadow: var(--pr-shadow-lg);
+}
+html body .pr-building-photo {
+    flex: 0 0 88px;
+    height: 88px;
+    border-radius: var(--pr-radius-sm);
+    overflow: hidden;
+    background: var(--pr-canvas);
+}
+html body .pr-building-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+html body .pr-building-initial {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: var(--pr-light, #a2acaa);
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, #eef1f0, #e2e7e5);
+}
+html body .pr-building-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 1.2rem;
+}
+html body .pr-building-address {
+    font-weight: 650;
+    font-size: .98rem;
+    line-height: 1.25;
+}
+html body .pr-building-meta {
+    color: var(--pr-slate);
+    font-size: .82rem;
+    margin-top: .15rem;
+}
+html body .pr-building-ids {
+    color: var(--pr-muted);
+    font-size: .74rem;
+    margin-top: .2rem;
+    font-variant-numeric: tabular-nums;
+}
+html body .pr-building-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .5rem;
+}
+html body .pr-building-stats span {
+    background: #eef1f0;
+    color: var(--pr-slate);
+    border-radius: 999px;
+    padding: .12rem .55rem;
+    font-size: .72rem;
+    font-weight: 600;
+}
+html body .pr-building-stats span.is-alert { background: var(--pr-danger-soft); color: var(--pr-danger); }
+html body .pr-building-stats span.is-warn { background: var(--pr-warning-soft); color: var(--pr-warning); }
+html body .pr-building-stats span.is-info { background: var(--pr-info-soft); color: var(--pr-info); }
+html body .pr-building-go {
+    position: absolute;
+    right: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pr-line-strong);
+}
+html body a.pr-building:hover .pr-building-go { color: var(--pr-charcoal); }
+html body .pr-empty {
+    text-align: center;
+    background: var(--pr-surface);
+    border: 1px dashed var(--pr-line-strong);
+    border-radius: var(--pr-radius);
+    padding: 3rem 1rem;
+    color: var(--pr-slate);
+}
+html body .pr-empty > i {
+    font-size: 1.8rem;
+    color: var(--pr-mint);
+    margin-bottom: .6rem;
+}
+html body .pr-empty h3 { font-size: 1.1rem; font-weight: 650; color: var(--pr-ink); }
+html body .pr-filter-empty {
+    color: var(--pr-muted);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* Property Overview map */
+html body .content-wrapper .pr-map-card .card-body {
+    border-bottom-left-radius: var(--pr-radius);
+    border-bottom-right-radius: var(--pr-radius);
+    overflow: hidden;
+}
+html body .content-wrapper .pr-map-card .card-header .pr-count {
+    line-height: 1.8;
+}
+html body .leaflet-popup-content-wrapper {
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow-lg) !important;
+}
+html body .leaflet-popup-content a {
+    font-weight: 600;
+    font-size: .8rem;
+}
