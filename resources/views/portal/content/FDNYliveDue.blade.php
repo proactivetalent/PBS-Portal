@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'FDNY', 'title' => 'FDNY Due', 'subtitle' => 'Track all due FDNY violations and balances for your properties.'])
 @stop
 
 @section('content')
@@ -201,7 +202,8 @@
             //     ]
             // });
 
-            $('<div class="row mb-3"></div>').append($(filterbuttons.container().addClass('col-12'))).prependTo($(table.table().container()));
+            // Filter buttons above are disabled, so their container line is too.
+            // $('<div class="row mb-3"></div>').append($(filterbuttons.container().addClass('col-12'))).prependTo($(table.table().container()));
 
         });
 

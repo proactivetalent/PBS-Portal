@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'FDNY', 'title' => 'FDNY Corrections', 'subtitle' => 'Track and manage FDNY corrections, hearings, and compliance for your properties.'])
 @stop
 
 @section('content')

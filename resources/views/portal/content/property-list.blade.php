@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => '', 'title' => 'Property List', 'subtitle' => 'View and manage your list of properties.'])
 @stop
 
 @section('content')

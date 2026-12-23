@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'DOB', 'title' => 'DOB Stop Work/Vacate Orders', 'subtitle' => 'View and manage DOB Stop Work and Vacate Orders for your properties. Stay compliant and informed.'])
 @stop
 
 @section('content')

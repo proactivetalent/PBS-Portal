@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'BSA', 'title' => 'BSA Application Status', 'subtitle' => 'Track and review BSA application statuses for your properties.'])
 @stop
 
 @section('content')

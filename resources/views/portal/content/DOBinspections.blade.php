@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'DOB', 'title' => 'DOB Now Safety Boiler', 'subtitle' => 'Track and manage DOB Now Safety Boiler inspections and compliance for your properties.'])
 @stop
 
 @section('content')

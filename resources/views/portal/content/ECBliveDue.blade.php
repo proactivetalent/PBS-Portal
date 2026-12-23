@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'ECB / OATH', 'title' => 'ECB All Dues', 'subtitle' => 'Track all due ECB violations and balances for your properties.'])
 @stop
 
 @section('content')

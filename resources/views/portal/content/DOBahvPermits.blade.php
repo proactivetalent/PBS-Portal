@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'DOB', 'title' => 'DOB AHV Permits', 'subtitle' => 'Track and manage After Hours Variance (AHV) permits for your properties.'])
 @stop
 
 @section('content')
