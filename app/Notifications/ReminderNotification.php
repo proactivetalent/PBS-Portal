@@ -29,6 +29,9 @@ class ReminderNotification extends Notification implements ShouldQueue
     protected $changes;
     protected $expired;
 
+    // Set by SendReminders from the member's reminder settings.
+    public $channels = ['mail', 'database'];
+
     /**
      * Create a new notification instance.
      *
@@ -52,7 +55,7 @@ class ReminderNotification extends Notification implements ShouldQueue
      */
     public function via($notifiable)
     {
-        return ['mail', 'database'];
+        return $this->channels;
     }
 
     /**
