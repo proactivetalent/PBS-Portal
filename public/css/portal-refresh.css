@@ -827,3 +827,87 @@ html body .leaflet-popup-content a {
     font-weight: 600;
     font-size: .8rem;
 }
+
+/* =====================================================================
+ * Phase 5 — single building profile
+ * ===================================================================== */
+html body .pr-notice {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--pr-info-soft);
+    color: var(--pr-info);
+    border-radius: var(--pr-radius);
+    padding: .8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: .9rem;
+    font-weight: 500;
+}
+html body .content-wrapper .pr-profile-photo {
+    border-radius: var(--pr-radius-sm);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+html body .pr-photo-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--pr-radius-sm);
+    background: linear-gradient(135deg, #eef1f0, #e2e7e5);
+    color: var(--pr-muted);
+    font-size: .85rem;
+}
+html body .pr-photo-empty i {
+    font-size: 2.2rem;
+    color: #a2acaa;
+}
+html body .pr-photo-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #eef1f0, #e2e7e5);
+    color: #a2acaa;
+    font-size: 2.4rem;
+}
+/* "Your buildings" list: current building highlighted */
+html body .content-wrapper #propertyList table.dataTable tbody tr.selected,
+html body .content-wrapper #propertyList table tbody tr.selected {
+    background: var(--pr-mint-soft) !important;
+}
+html body .content-wrapper #propertyList table tbody tr.selected a {
+    color: var(--pr-mint-ink) !important;
+    font-weight: 650;
+}
+/* Property card detail tables */
+html body .content-wrapper #sagkolon .small table td {
+    padding: .3rem .5rem .3rem 0;
+    color: var(--pr-slate);
+    vertical-align: top;
+}
+html body .content-wrapper #sagkolon .small table td b {
+    color: var(--pr-ink);
+}
+html body .content-wrapper #sagkolon .lead {
+    font-size: 1rem;
+    font-weight: 600;
+}
+html body .content-wrapper #propertyList table td {
+    text-align: left !important;
+    font-size: .82rem;
+    padding: .45rem .55rem !important;
+}
+html body .content-wrapper #propertyList table td:first-child {
+    color: var(--pr-muted);
+    width: 2.2rem;
+}
+html body .content-wrapper #ortakolon .custom-file-label {
+    border-radius: var(--pr-radius-sm) 0 0 var(--pr-radius-sm) !important;
+    overflow: hidden;
+    white-space: nowrap;
+}

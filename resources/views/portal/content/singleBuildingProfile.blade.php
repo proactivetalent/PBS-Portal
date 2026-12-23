@@ -6,7 +6,11 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
-    <h1 class="m-0 text-dark"><i class="fas fa-fw fa-mail-bulk"></i> Dashboard</h1>
+    @include('portal.partials.page-header', [
+        'eyebrow' => 'Building profile',
+        'title' => trim($property->house_number . ' ' . $property->stname),
+        'subtitle' => trim(\App\Helpers\Helper::getBoroName($property->boro) . ($property->zipcode ? ', NY ' . $property->zipcode : '') . '  ·  BIN ' . ($property->bin ?: '—') . '  ·  BBL ' . ($property->bbl ?: '—')),
+    ])
 @stop
 
 @section('css')
@@ -36,14 +40,50 @@
 @stop
 
 @section('content')
+    @php($propsummary = \DB::table('property_active_summary')->where('user_id',$user->id)->where('id',$property->id)->first())
     <section class="content">
         <div class="container-fluid">
+            @if($propsummary)
+                @php($glancePenalty = (float) preg_replace('/[^0-9.\-]/', '', (string) $propsummary->ecb_violations_penality))
+                <div class="row pr-kpis">
+                    <div class="col-6 col-lg">
+                        <a class="pr-kpi {{ (int) $propsummary->dob_violations_count ? 'is-alert' : '' }}" href="{{route('liveViolationSingle',['buildingid'=>$property->id])}}">
+                            <span class="pr-kpi-icon"><i class="fas fa-exclamation-triangle"></i></span>
+                            <span class="pr-kpi-label">Active DOB violations</span>
+                            <span class="pr-kpi-value">{{ number_format((int) $propsummary->dob_violations_count) }}</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-lg">
+                        <a class="pr-kpi {{ (int) $propsummary->hpd_violations_count ? 'is-alert' : '' }}" href="{{route('HPDliveViolationsSingle',['buildingid'=>$property->id])}}">
+                            <span class="pr-kpi-icon"><i class="fas fa-home"></i></span>
+                            <span class="pr-kpi-label">Active HPD violations</span>
+                            <span class="pr-kpi-value">{{ number_format((int) $propsummary->hpd_violations_count) }}</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-lg">
+                        <a class="pr-kpi {{ (int) $propsummary->ecb_hearings_count ? 'is-warn' : '' }}" href="{{route('ECBliveHearingsSingle',['buildingid'=>$property->id])}}">
+                            <span class="pr-kpi-icon"><i class="fas fa-gavel"></i></span>
+                            <span class="pr-kpi-label">ECB hearings</span>
+                            <span class="pr-kpi-value">{{ number_format((int) $propsummary->ecb_hearings_count) }}</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-lg">
+                        <a class="pr-kpi {{ $glancePenalty > 0 ? 'is-warn' : '' }}" href="{{route('ECBviolationsSingle',['buildingid'=>$property->id])}}">
+                            <span class="pr-kpi-icon"><i class="fas fa-dollar-sign"></i></span>
+                            <span class="pr-kpi-label">ECB penalties</span>
+                            <span class="pr-kpi-value">${{ number_format($glancePenalty, 2) }}</span>
+                        </a>
+                    </div>
+                </div>
+            @elseif(!$property->sync_at)
+                <div class="pr-notice"><i class="fas fa-sync-alt fa-spin"></i> This building is still syncing with NYC records. Counts will appear here once the first sync finishes.</div>
+            @endif
             <div class="row">
                 <div class="col-md-3 col-lg-3 col-sm-12 ">
                     <div class="card">
                         <div class="card-header p-2 hover" data-card-widget="collapse">
                             <i class="fas fa-fw fa-clipboard-list"></i>
-                            <b>Property List</b>
+                            <b>Your buildings</b>
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="collapse">
                                     <i class="fas fa-minus"></i>
@@ -95,7 +135,7 @@
                     <div id="ortakolon" class="card">
                         <div class="card-header hover" data-card-widget="collapse">
                             <i class="fas fa-fw fa-home"></i>
-                            <b><span class="m-0 text-dark" id="fotoustadres">Building Photo</span></b>
+                            <b><span class="m-0 text-dark" id="fotoustadres">Photo</span></b>
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="collapse">
                                     <i class="fas fa-minus"></i>
@@ -104,17 +144,24 @@
                             </div>
                         </div><!-- /.card-header hover -->
                         <div class="card-body">
+                            @if($property->photo)
                             <img id="photo"
-                                 src="{{$property->image()}}"
+                                 src="{{$property->photo}}"
                                  width="100%"
+                                 class="pr-profile-photo"
                                  alt="Main building photo for {{$property->getAddressWithoutBin() ?? $property->stname ?? 'Property'}}">
+                            @else
+                            <div class="pr-photo-empty"><i class="fas fa-building"></i><span>No photo yet. Upload one below.</span></div>
+                            @endif
                             <div class="row mt-2">
-                                <div class="col-2">
+                                @if($property->photo)
+                                <div class="col-12 order-2 mt-2 text-right">
                                     {!! Form::open(['route' => ['property.photo.delete',$property->id], 'method' => 'post']) !!}
-                                    {!! Form::submit('Recover', ['class' => 'btn btn-outline-secondary bg-gray-dark']) !!}
+                                    {!! Form::submit('Remove photo', ['class' => 'btn btn-sm btn-link text-muted p-0']) !!}
                                     {!! Form::close() !!}
                                 </div>
-                                <div class="col-10">
+                                @endif
+                                <div class="col-12 order-1">
                                     {!! Form::open(['route' => ['property.photo.update',$property->id],'method' => 'post','files'=>true]) !!}
                                     <div class="input-group w-100">
                                         <div class="custom-file">
@@ -135,7 +182,7 @@
                     <div class="card bg-light">
                         <div class="card-header hover text-muted border-bottom-0" data-card-widget="collapse">
                             <b><span class="m-0 text-dark"><i
-                                            class="fas fa-paper-plane"></i>&emsp; Property Summary</span></b>
+                                            class="fas fa-clipboard-check"></i>&emsp; Compliance summary</span></b>
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="collapse">
                                     <i class="fas fa-minus"></i>
@@ -157,7 +204,7 @@
                                 </tr>
                                 </thead>
 
-                                @php($propsummary = \DB::table('property_active_summary')->where('user_id',$user->id)->where('id',$property->id)->first())
+                                {{-- $propsummary is loaded once at the top of the page --}}
                                 <tbody class="evlistesi">
                                 <tr>
                                     <td>ADDRESS</td>
@@ -166,28 +213,28 @@
                                 <tr>
                                     <td>DOB VIOL.</td>
                                     <td>
-                                        <a href="{{route('liveViolationSingle',['buildingid'=>$property->id])}}">{{$propsummary->dob_violations_count}}
+                                        <a href="{{route('liveViolationSingle',['buildingid'=>$property->id])}}">{{$propsummary?->dob_violations_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->dob_violations_count}}</td>--}}
                                 </tr>
                                 <tr>
                                     <td>DOB COMP.</td>
                                     <td>
-                                        <a href="{{route('DOBcomplaintsSingle',['buildingid'=>$property->id])}}">{{$propsummary->dob_complaints_count}}
+                                        <a href="{{route('DOBcomplaintsSingle',['buildingid'=>$property->id])}}">{{$propsummary?->dob_complaints_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->dob_complaints_count}}</td>--}}
                                 </tr>
                                 <tr>
                                     <td>ECB HEAR.</td>
                                     <td>
-                                        <a href="{{route('ECBliveHearingsSingle',['buildingid'=>$property->id])}}">{{$propsummary->ecb_hearings_count}}
+                                        <a href="{{route('ECBliveHearingsSingle',['buildingid'=>$property->id])}}">{{$propsummary?->ecb_hearings_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->oath_hearings_count}}</td>--}}
                                 </tr>
                                 <tr>
                                     <td>ECB VIOL.</td>
                                     <td>
-                                        <a href="{{route('ECBviolationsSingle',['buildingid'=>$property->id])}}">{{$propsummary->ecb_violations_count}}
+                                        <a href="{{route('ECBviolationsSingle',['buildingid'=>$property->id])}}">{{$propsummary?->ecb_violations_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->ecb_violations_count}}</td>--}}
                                 </tr>
@@ -195,28 +242,28 @@
                                     <td>ECB PENA.</td>
                                     <td>
                                         <a href="{{route('ECBviolationsSingle',['buildingid'=>$property->id])}}">
-                                            ${{$propsummary->ecb_violations_penality}} </a>
+                                            ${{$propsummary?->ecb_violations_penality ?? 0}} </a>
                                     </td>
                                     {{--                                    <td>$ {{$property->ecbViolations->sum('balance_due')}}</td>--}}
                                 </tr>
                                 <tr>
                                     <td>HPD VIOL.</td>
                                     <td>
-                                        <a href="{{route('HPDliveViolationsSingle',['buildingid'=>$property->id])}}">{{$propsummary->hpd_violations_count}}
+                                        <a href="{{route('HPDliveViolationsSingle',['buildingid'=>$property->id])}}">{{$propsummary?->hpd_violations_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->hpd_violations_count}}</td>--}}
                                 </tr>
                                 <tr>
                                     <td>HPD COMP.</td>
                                     <td>
-                                        <a href="{{route('HPDcomplaintsSingle',['buildingid'=>$property->id])}}"> {{$propsummary->hpd_complaints_count}}
+                                        <a href="{{route('HPDcomplaintsSingle',['buildingid'=>$property->id])}}"> {{$propsummary?->hpd_complaints_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->hpd_complaints_count}}</td>--}}
                                 </tr>
                                 <tr>
                                     <td>HPD REPA.</td>
                                     <td>
-                                        <a href="{{route('HPDrepairsSingle',['buildingid'=>$property->id])}}"> {{$propsummary->hpd_emergency_repairs_count}}
+                                        <a href="{{route('HPDrepairsSingle',['buildingid'=>$property->id])}}"> {{$propsummary?->hpd_emergency_repairs_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
 
                                     {{--                                    <td> {{$property->hpd_repair_vacate_orders_count}}</td>--}}
@@ -224,7 +271,7 @@
                                 <tr>
                                     <td>SER. 311</td>
                                     <td>
-                                        <a href="{{route('SERVICErequests311Single',['buildingid'=>$property->id])}}"> {{$propsummary->service_requests311_count}}
+                                        <a href="{{route('SERVICErequests311Single',['buildingid'=>$property->id])}}"> {{$propsummary?->service_requests311_count ?? 0}}
                                             <i class="fas fa-search"></i> </a></td>
                                     {{--                                    <td> {{$property->service_requests311_count}}</td>--}}
 
@@ -303,7 +350,7 @@
                                                         <td><i class="fas fa-lg fa-map-marker-alt mr-1"></i>Historical
                                                             Map
                                                         </td>
-                                                        <td><b id="jshistoricalmap"></b>{{$features->PLUTOMapID}}</b>
+                                                        <td><b id="jshistoricalmap">{{$features->PLUTOMapID}}</b>
                                                         </td>
                                                     </tr>
                                                     </tbody>
@@ -339,7 +386,7 @@
 
                                         </div>
                                         <div class="col-5 text-center">
-                                            <img id="photo2" style="height: 200px" src="{{$property->image()}}" alt="Building photo for {{$property->getAddressWithoutBin() ?? $property->stname ?? 'Property'}}" class="img-circle img-fluid">
+                                            @if($property->photo)<img id="photo2" style="height: 200px" src="{{$property->photo}}" alt="Building photo for {{$property->getAddressWithoutBin() ?? $property->stname ?? 'Property'}}" class="img-circle img-fluid">@else<span class="pr-photo-dot"><i class="fas fa-building"></i></span>@endif
                                         </div>
                                     </div>
 

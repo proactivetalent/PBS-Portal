@@ -99,7 +99,7 @@
         }
     </style>
     {{-- Portal refresh, phase 1: presentation only. Remove this line to roll back. --}}
-    <link rel="stylesheet" href="{{ asset('css/portal-refresh.css') }}?v=20261223d">
+    <link rel="stylesheet" href="{{ asset('css/portal-refresh.css') }}?v=20261223e">
 
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-563Q5G8V"
