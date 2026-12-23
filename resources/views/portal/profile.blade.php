@@ -6,7 +6,12 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
-    <h1 class="m-0 text-dark"><i class="fas fa-fw fa-mail-bulk"></i> Dashboard</h1>
+    @php($firstName = trim(explode(' ', trim((string) $user->name))[0] ?? ''))
+    @include('portal.partials.page-header', [
+        'eyebrow' => 'Dashboard',
+        'title' => $firstName !== '' ? 'Welcome back, ' . $firstName : 'Dashboard',
+        'subtitle' => 'What is active across your buildings. Select a card to open the full list.',
+    ])
 @stop
 
 @php
@@ -16,8 +21,10 @@
 @endphp
 
 @section('content')
+    @php($propers = \DB::table('property_active_summary')->where('user_id',$user->id)->get())
     <section class="content">
         <div class="container-fluid">
+            @include('portal.partials.dashboard-kpis', ['propers' => $propers, 'propertyCount' => $user->properties->count()])
             <div class="row">
 
                 <div class="col-md-9">
@@ -60,8 +67,7 @@
                                             @foreach($user->properties as $property)
                                                 <tr>
                                                     <td>{{$property->getAddress()}}</td>
-                                                    <td class="text-center">@if($property->sync_at)<i style="color: green" class="fas fa-check-circle"></i>@else<i
-                                                                style="color: darkred" class="fas fa-sync-alt fa-spin"></i> @endif</td>
+                                                    <td class="text-center">@if($property->sync_at)<span class="pr-pill pr-pill-ok"><i class="fas fa-check"></i> Up to date</span>@else<span class="pr-pill pr-pill-busy"><i class="fas fa-sync-alt fa-spin"></i> Syncing</span>@endif</td>
                                                     <td class="text-center">
                                                         <a href="{{route('singleBuildingProfile',['buildingid'=>$property->id])}}"><i
                                                                     class="fas fa-search"></i> </a></td>
@@ -276,7 +282,7 @@
                                                 </tr>
                                                 </thead>
                                                 <tbody>
-                                                @php($propers = \DB::table('property_active_summary')->where('user_id',$user->id)->get())
+                                                {{-- $propers is loaded once at the top of the page (also feeds the summary cards) --}}
                                                 @foreach($propers as $property)
                                                     <tr>
                                                         <td> {{$property->house_number}} {{$property->stname}} {{\App\Helpers\Helper::getBoroAbbr($property->boro)}}</td>
@@ -650,7 +656,7 @@
                                         <img width="50px" src="{{asset('images/others/gold.png')}}" alt="Gold Member Badge">
                                     @elseif($user->subscription() && $user->subscription()->stripe_price==="price_1H6CrcCHIQPIgwSnOHJIVdUk") <img
                                                 width="50px" src="{{asset('images/others/bronze.png')}}" alt="Bronze Member Badge">
-                                    @else Undefined @endif</p>
+                                    @endif</p>
                             @endif
 
                             <p class="text-muted text-center">{{$user->email}}</p>
