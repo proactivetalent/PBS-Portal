@@ -58,7 +58,8 @@ class TicketController extends Controller
         $htmlContent = $request->input('content');
         $plainText = strip_tags($htmlContent);
         $ticket->content = $plainText;
-        $ticket->html = $htmlContent;
+        // SECURITY: ticket HTML is shown to staff, who can impersonate members.
+        $ticket->html = clean($htmlContent);
         $ticket->category_id = $request->input('category_id');
         $ticket->priority_id = $request->input('priority_id');
         $ticket->user_id = auth()->id();

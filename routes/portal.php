@@ -144,8 +144,15 @@ Route::group(['middleware' => ['level:3']], function () {
 
         $user = auth()->user();
 
+        // SECURITY: reports used to be written to public/pdfstorage, where anyone
+        // could download them by guessing {userId}-{YYYYmmddHHMM}.pdf. They now
+        // live in private storage and are only served through this route.
+        $dir = storage_path('app/private/summaries');
+        if (!is_dir($dir)) {
+            mkdir($dir, 0750, true);
+        }
         $fileName = $user->id . '-' . now()->format('YmdHi') . '.pdf';
-        $path = public_path('pdfstorage/' . $fileName);
+        $path = $dir . '/' . $fileName;
 
         // 🔹 If already generated, return immediately
         if (file_exists($path)) {

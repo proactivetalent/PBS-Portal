@@ -89,6 +89,13 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapTestRoutes()
     {
+        // SECURITY: routes/tests.php holds debug routes (emails to real users,
+        // a GET that truncates alert_collector, other users' data). Never load
+        // them outside local development.
+        if (!$this->app->environment('local')) {
+            return;
+        }
+
         Route::middleware(['web','auth','level:5'])
             ->namespace($this->namespace)
             ->group(base_path('routes/tests.php'));

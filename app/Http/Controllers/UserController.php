@@ -209,19 +209,29 @@ class UserController extends Controller
             ]);
         }
 
-        $plainPassword = $request->password;
-        if ($plainPassword) {
-            $password = bcrypt($request->password);
-            $request->request->add(['password' => $password]);
+        // SECURITY: this used to pass the whole request into a query-builder
+        // update(), which ignores $fillable, so a caller could set any column
+        // (ticketit_admin, stripe_id, trial_ends_at, ...). Only these fields
+        // can change now. TODO (follow-up PR): require the current password
+        // for password/email changes once the mobile app and pbs.nyc send it.
+        $data = $request->validate([
+            'name'             => 'sometimes|string|max:255',
+            'email'            => 'sometimes|email|max:255|unique:users,email,' . $user->id,
+            'company'          => 'sometimes|nullable|string|max:255',
+            'address'          => 'sometimes|nullable|string|max:255',
+            'contact_number'   => 'sometimes|nullable|string|max:255',
+            'password'         => 'sometimes|nullable|string|min:6',
+        ]);
+
+        if (!empty($data['password'])) {
+            $data['password'] = bcrypt($data['password']);
         } else {
-            unset($request['password']);
+            unset($data['password']);
         }
 
         $token = $request['token'];
 
-        unset($request['token']);
-
-        $updatedUser = User::where('id', $user->id)->update($request->except('token'));
+        $user->forceFill($data)->save();
         $user = User::find($user->id);
 
         return response()->json([

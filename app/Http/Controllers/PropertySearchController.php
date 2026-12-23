@@ -165,7 +165,25 @@ class PropertySearchController extends Controller
      */
     public function publicSearchProperties(Request $request)
     {
-        $query = \App\Models\Property::query();
+        // SECURITY: this route is public. It used to return every customer's
+        // property (owner id, dedicated-contact name/phone/address, photo and
+        // 31 eager-loaded datasets) when called with no filters. It now needs a
+        // filter, returns at most 25 rows, and only public address fields.
+        $request->validate([
+            'house_number' => 'nullable|string|max:20',
+            'boro'         => 'nullable|string|max:20',
+            'stname'       => 'nullable|string|min:2|max:100',
+            'bin'          => 'nullable|digits:7',
+        ]);
+
+        if (!$request->filled('bin') && !$request->filled('stname')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Provide a BIN or a street name to search.',
+            ], 422);
+        }
+
+        $query = \App\Models\Property::query()->withoutAll();
 
         if ($request->filled('house_number')) {
             $query->where('house_number', $request->input('house_number'));
@@ -174,13 +192,25 @@ class PropertySearchController extends Controller
             $query->where('boro', $request->input('boro'));
         }
         if ($request->filled('stname')) {
-            $query->where('stname', 'ILIKE', '%' . $request->input('stname') . '%');
+            $term = addcslashes($request->input('stname'), '%_\\');
+            $query->where('stname', 'ILIKE', '%' . $term . '%');
         }
         if ($request->filled('bin')) {
             $query->where('bin', $request->input('bin'));
         }
 
-        $results = $query->get();
+        // select() replaces the model's 31 default count subqueries; only()
+        // guarantees no other attribute (owner, contact, photo) is returned.
+        $public = ['bin', 'bbl', 'boro', 'block', 'lot', 'house_number', 'stname', 'zipcode', 'lat', 'lng'];
+        $results = $query->select($public)
+            ->limit(200)
+            ->get()
+            ->map(function ($p) use ($public) {
+                return $p->only($public);
+            })
+            ->unique('bin')
+            ->take(25)
+            ->values();
 
         return response()->json([
             'success' => true,

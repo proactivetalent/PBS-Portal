@@ -40,7 +40,9 @@ abstract class ODataModel extends Model
     protected $dataColumn = "bin";
     protected $dataSocrataKey = "bin";
     protected $updateFrequency = 'daily';
-    protected $appToken = "Ed2cCypePkwVskFz8gYYJKRhw";
+    // SECURITY: the app token used to be hard-coded here (and is in git history:
+    // rotate it on data.cityofnewyork.us). Set SOCRATA_APP_TOKEN in .env.
+    protected $appToken = null;
     protected $selectables = [];
     protected $notifiables = [];
     protected $order = "";
@@ -138,7 +140,7 @@ abstract class ODataModel extends Model
         echo $this->getMorphClass() . " sync STARTED. \n";
 
         // Create a client with information about the API to handle tokens and authentication
-        $sc = new SodaClient($this->apiUrl, $this->appToken);
+        $sc = new SodaClient($this->apiUrl, $this->appToken ?? config('services.socrata.app_token') ?? '');
 
         // Access a dataset based on the API end point
         $ds = new SodaDataset($sc, $this->datasetId);
