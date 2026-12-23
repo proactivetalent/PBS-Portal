@@ -3,14 +3,13 @@
     $u = $u ?? auth()->user();
 @endphp
 
-<nav style="background-color: #38403e; padding: 0.5rem; border-radius: 0.375rem; margin-bottom: 1rem;">
+<nav class="pr-ticket-nav">
     <ul class="nav nav-pills">
         <li role="presentation" class="nav-item">
             <a class="nav-link {{ request()->routeIs('tickets.index') ? 'active' : '' }}"
-                href="{{ route('tickets.index') }}"
-                style="{{ request()->routeIs('tickets.index') ? 'background-color: #f8f9fa !important; color: #6ea665 !important;' : 'color: #dce2e1 !important;' }}">
+                href="{{ route('tickets.index') }}">
                 <i class="fas fa-ticket-alt"></i> Active Tickets
-                <span class="badge badge-light ml-1" style="background-color: #6ea665; color: white;">
+                <span class="badge badge-light ml-1">
                      <?php 
                         try {
                             if ($u && $u->ticketit_admin) {
@@ -31,10 +30,9 @@
         </li>
         <li role="presentation" class="nav-item ml-2">
             <a class="nav-link {{ request()->routeIs('tickets-complete') ? 'active' : '' }}"
-                 href="{{ route('tickets-complete') }}"
-                 style="{{ request()->routeIs('tickets-complete') ? 'background-color: #f8f9fa !important; color: #6ea665 !important;' : 'color: #dce2e1 !important;' }}">
+                 href="{{ route('tickets-complete') }}">
                 <i class="fas fa-check-circle"></i> Completed Tickets
-                <span class="badge badge-light ml-1" style="background-color: #6ea665; color: white;">
+                <span class="badge badge-light ml-1">
                     <?php 
                         try {
                             if ($u && $u->ticketit_admin) {
@@ -58,7 +56,7 @@
             <li role="presentation" class="nav-item ml-2">
                 <a class="nav-link"
                     href="#"
-                    style="color: #dce2e1 !important;">
+>
                     <i class="fas fa-tachometer-alt"></i> Dashboard
                 </a>
             </li>
@@ -66,7 +64,7 @@
             <li role="presentation" class="nav-item dropdown ml-2">
                 <a class="nav-link dropdown-toggle"
                     data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"
-                    style="color: #dce2e1 !important;">
+>
                     <i class="fas fa-cog"></i> Settings
                 </a>
                 <div class="dropdown-menu" style="background-color: #f8f9fa; border: 1px solid #dce2e1;">

@@ -7,6 +7,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'HPD', 'title' => 'Create HPD Annual Mailing', 'subtitle' => 'Fill in the building and owner details, then upload the signed files.'])
 @stop
 
 @section('css')

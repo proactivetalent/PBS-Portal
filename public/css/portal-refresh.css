@@ -996,3 +996,36 @@ html body .content-wrapper #settings .card > .btn-block {
     margin: 0 1.1rem 1rem;
     width: auto;
 }
+
+/* =====================================================================
+ * Phase 7 — support tickets & HPD mailings
+ * ===================================================================== */
+html body .pr-ticket-nav {
+    margin-bottom: 1rem;
+}
+html body .pr-ticket-nav .nav-pills .badge {
+    background: var(--pr-mint-soft) !important;
+    color: var(--pr-mint-ink) !important;
+    margin-left: .35rem;
+}
+/* Staff replies in a ticket thread keep a distinct (but readable) header */
+html body .content-wrapper .card-header.bg-info {
+    background: var(--pr-info-soft) !important;
+    color: var(--pr-info) !important;
+}
+html body .content-wrapper .card-header.bg-info * {
+    color: var(--pr-info) !important;
+}
+/* HPD mailing list: action buttons in one tidy row */
+html body .content-wrapper td .row > .btn,
+html body .content-wrapper td .row > form .btn {
+    padding: .25rem .6rem;
+    font-size: .8rem;
+}
+html body .content-wrapper td .row > form {
+    display: inline-block;
+}
+/* Flex card headers: AdminLTE's clearfix pseudo-element becomes a stray flex item */
+html body .content-wrapper .card-header.d-flex::after {
+    display: none;
+}

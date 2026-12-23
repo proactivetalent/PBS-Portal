@@ -5,6 +5,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'HPD', 'title' => 'HPD Annual Mailing', 'subtitle' => 'The mailing as it will be sent, with its files.'])
 	@if (Session::has('success'))
 		<div class="alert alert-success" role="alert">
 			<strong>Success:</strong> {!! Session::get('success') !!}
