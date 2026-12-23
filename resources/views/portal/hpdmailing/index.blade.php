@@ -4,6 +4,14 @@
 @section('meta_description', 'Manage HPD annual mailing requirements and compliance for your properties in the PBS Portal.')
 
 @section('content_header')
+	<div class="pr-page-header">
+		<div>
+			<span class="pr-eyebrow">HPD</span>
+			<h1>HPD Annual Mailings</h1>
+			<p>Prepare, track and store the annual HPD mailings for your buildings.</p>
+		</div>
+		<a href="{{route('hpdmailing.create')}}" class="btn btn-primary"><i class="fas fa-plus mr-1"></i> Create new mailing</a>
+	</div>
 	@if (Session::has('success'))
 		<div class="alert alert-success" role="alert">
 			<strong>Success:</strong> {!! Session::get('success') !!}
@@ -13,14 +21,6 @@
 
 @section('content')
 
-	<div class="row">
-		<div class="col-md-10">
-			<h1>HPD Mailings</h1>
-		</div>
-		<div class="col-md-2 text-right">
-			<a href="{{route('hpdmailing.create')}}" class="btn btn-lg btn-block" style="background-color: #8AD5B7 !important; border-color: #8AD5B7 !important; color: #1E2322 !important; font-weight: 500 !important;">Create New Mailing</a>
-		</div>
-	</div>
 
 	<div class="row">
 		<div class="col-md-12">
@@ -45,7 +45,7 @@
 						<tr>
 							<td>{{$mailing->id}}</td>
 							<td>{{$mailing->property->getAddress()}}</td>
-							<td>@if($mailing->status==1) Completed @else Processing @endif</td>
+							<td>@if($mailing->status==1)<span class="pr-pill pr-pill-ok"><i class="fas fa-check"></i> Completed</span>@else<span class="pr-pill pr-pill-busy"><i class="fas fa-hourglass-half"></i> Processing</span>@endif</td>
 							<td>{{$mailing->mailing_notice}}</td>
 							<td>{{$mailing->created_at}}</td>
 							<td>{{$mailing->updated_at}}</td>
@@ -72,7 +72,7 @@
 									<a href="{{route('hpdmailing.show',$mailing->id)}}" class="btn btn-secondary mx-1">View</a>
 									<a href="{{route('hpdmailing.edit',$mailing->id)}}" class="btn btn-warning mx-1">Edit</a>
 									{!! Form::open(['route' => ['hpdmailing.destroy', $mailing->id], 'method' => 'DELETE','class'=>'mx-1']) !!}
-									{!! Form::submit('Delete', ['class' => 'btn btn-danger']) !!}
+									{!! Form::submit('Delete', ['class' => 'btn btn-danger', 'onclick' => "return confirm('Delete this mailing? This cannot be undone.')"]) !!}
 									{!! Form::close() !!}
 								</div>
 						</tr>

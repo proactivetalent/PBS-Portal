@@ -4,14 +4,13 @@
 @section('meta_description', 'Manage and track support tickets and customer service requests in the PBS Portal.')
 
 @section('content_header')
-    <h1 class="m-0 text-dark">
-        <i class="fas fa-ticket-alt"></i> 
-        @if(View::hasSection('page_title'))
-            @yield('page_title')
-        @else
-            @yield('page')
-        @endif
-    </h1>
+    <div class="pr-page-header">
+        <div>
+            <span class="pr-eyebrow">Support</span>
+            <h1>@if(View::hasSection('page_title'))@yield('page_title')@else @yield('page')@endif</h1>
+            <p>Ask PBS for help with a building, a violation or your account, and follow each request here.</p>
+        </div>
+    </div>
 @stop
 
 @section('content')
@@ -24,8 +23,8 @@
             
             @if(View::hasSection('ticketit_content'))
                 <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-baseline flex-wrap" style="background-color: #38403e; color: #ffffff;">
-                        <h5 class="mb-0" style="color: #ffffff;">
+                    <div class="card-header d-flex justify-content-between align-items-baseline flex-wrap">
+                        <h5 class="mb-0 card-title">
                             @if(View::hasSection('page_title'))
                                 @yield('page_title')
                             @else
