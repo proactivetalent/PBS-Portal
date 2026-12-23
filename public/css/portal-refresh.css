@@ -552,3 +552,113 @@ html body .pr-page-header p {
     html body .pr-page-header h1 { font-size: 1.25rem !important; }
     html body .content-wrapper .dataTables_wrapper > .row.mb-3 > .dt-buttons { margin-left: 0; }
 }
+
+/* =====================================================================
+ * Phase 3 — dashboard
+ * ===================================================================== */
+html body .pr-kpis {
+    margin-bottom: .25rem;
+}
+html body .pr-kpis > [class*="col"] {
+    margin-bottom: 1rem;
+}
+html body a.pr-kpi {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: .8rem;
+    align-items: center;
+    height: 100%;
+    padding: .9rem 1rem;
+    background: var(--pr-surface);
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-radius);
+    box-shadow: var(--pr-shadow);
+    color: var(--pr-ink) !important;
+    text-decoration: none !important;
+    transition: border-color .12s ease, box-shadow .12s ease;
+}
+html body a.pr-kpi:hover {
+    border-color: var(--pr-line-strong);
+    box-shadow: var(--pr-shadow-lg);
+}
+html body .pr-kpi-icon {
+    grid-row: 1 / span 2;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--pr-radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pr-canvas);
+    color: var(--pr-charcoal);
+    font-size: 1.05rem;
+}
+html body .pr-kpi-label {
+    color: var(--pr-muted);
+    font-size: .74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.2;
+}
+html body .pr-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+html body a.pr-kpi.is-alert .pr-kpi-icon { background: var(--pr-danger-soft); color: var(--pr-danger); }
+html body a.pr-kpi.is-alert .pr-kpi-value { color: var(--pr-danger); }
+html body a.pr-kpi.is-warn .pr-kpi-icon { background: var(--pr-warning-soft); color: var(--pr-warning); }
+
+/* Sync status pills in the property list */
+html body .pr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: 999px;
+    padding: .2rem .6rem;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+html body .pr-pill-ok { background: var(--pr-mint-soft); color: var(--pr-mint-ink); }
+html body .pr-pill-busy { background: var(--pr-info-soft); color: var(--pr-info); }
+
+/* Profile / account card */
+html body .content-wrapper .box-profile .profile-user-img {
+    border: 3px solid var(--pr-line) !important;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+}
+html body .content-wrapper .box-profile .profile-username {
+    font-weight: 650;
+    font-size: 1.2rem;
+    margin-top: .6rem;
+}
+html body .content-wrapper .box-profile h5 {
+    font-size: .74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--pr-muted);
+    margin: .5rem 0;
+}
+html body .content-wrapper .box-profile table td {
+    padding: .3rem 0;
+    font-size: .86rem;
+    color: var(--pr-slate);
+    vertical-align: top;
+}
+html body .content-wrapper .box-profile .list-group-item {
+    background: transparent;
+    border-color: var(--pr-line);
+    font-size: .88rem;
+}
+html body .content-wrapper .box-profile .list-group-item a.float-right {
+    color: var(--pr-ink) !important;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
