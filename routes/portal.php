@@ -24,6 +24,10 @@ Route::group(['namespace' => 'Auth'], function () {
     Route::post('password/confirm', 'ConfirmPasswordController@confirm');
 });
 
+// Signed one-click "stop alert emails" link from alert emails (no login).
+Route::get('alerts/unsubscribe/{user}', 'AlertUnsubscribeController@show')->name('alerts.unsubscribe')->middleware(['signed', 'throttle:20,1']);
+Route::post('alerts/unsubscribe/{user}', 'AlertUnsubscribeController@store')->middleware(['signed', 'throttle:20,1']);
+
 Route::group(['middleware' => ['auth']], function () {
 
     Route::group(['middleware' => ['level:5']], function () {

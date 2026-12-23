@@ -48,6 +48,11 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('queue:work --queue=default --stop-when-empty --tries=3')->everyMinute()->withoutOverlapping(60)->runInBackground();
         $schedule->command('send:reminders')->dailyAt('12:00')->runInBackground();
+
+        // Building alerts. Both do nothing unless ALERTS_MODE is dryrun or live.
+        $schedule->command('alerts:instant')->everyFiveMinutes()->withoutOverlapping(30)->runInBackground();
+        $schedule->command('alerts:digest')->timezone(config('alerts.timezone', 'America/New_York'))
+            ->dailyAt(config('alerts.digest_time', '07:00'))->withoutOverlapping(120)->runInBackground();
     }
 
     /**
