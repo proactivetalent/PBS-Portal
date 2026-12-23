@@ -6,7 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
-    <h1 class="m-0 text-dark"><i class="fas fa-fw fa-mail-bulk"></i> Dashboard</h1>
+    @include('portal.partials.page-header', ['eyebrow' => 'Buildings', 'title' => 'Building Profiles', 'subtitle' => 'Every building you watch, with what is active at each. Open a building for its full profile, documents and notes.'])
 @stop
 
 @section('css')
@@ -36,56 +36,56 @@
         <div class="container-fluid">
             <div class="row">
 
-                <div class="col-md-12 col-lg-12 col-sm-12 ">
-                    <div class="card">
-                        <div class="card-header p-2 hover" data-card-widget="collapse">
-                            <i class="fas fa-fw fa-clipboard-list"></i>
-                            <b>Property List</b>
-                            <div class="card-tools">
-                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                                    <i class="fas fa-minus"></i>
-                                </button>
-
-                            </div>
-                        </div><!-- /.card-header hover -->
-                        <div class="card-body">
-                        {{--                        PROPERTY LİST--}}
-                        <!-- The timeline -->
-                            <div style="display: inline; float:right; width: 100%;" id="propertyList">
-                                <table id="resultstable" data-order='[[ 0, "asc" ]]'
-                                       class="table table-bordered table-striped" autosize="1"
-                                       style="page-break-inside: avoid;margin: 20px 0px; border-collapse: collapse; width: 100%"
-                                       width="100%"
-                                       border="0" cellspacing="0" cellpadding="0" bgcolor="#bdc0c2">
-                                    <thead>
-                                    <tr>
-                                        <th>No#</th>
-                                        <th>ADDRESS</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @php($i=1)
-                                    @foreach($user->properties as $property)
-                                        <tr>
-                                            <td>{{$i++}}</td>
-                                            <td> <a href="{{route('singleBuildingProfile',['buildingid'=>$property->id])}}">{{$property->getAddress()}}</a></td>
-{{--                                            onclick="addressclick(this,  '{{$property->bbl}}', '{{$property->image()}}');"> {{$property->getAddress()}}</td>--}}
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                    <tfoot>
-                                    <tr>
-                                        <th>No#</th>
-                                        <th>ADDRESS</th>
-                                    </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-
-                            <!-- /.tab-content -->
-                        </div><!-- /.card-body -->
+                <div class="col-12">
+                    @php($summaries = \DB::table('property_active_summary')->where('user_id', $user->id)->get()->keyBy('id'))
+                    <div class="pr-toolbar">
+                        <div class="pr-search">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="prBuildingFilter" class="form-control" placeholder="Filter by address, BIN or BBL" aria-label="Filter buildings">
+                        </div>
+                        <span class="pr-count"><span id="prBuildingShown">{{ $user->properties->count() }}</span> of {{ $user->properties->count() }} buildings</span>
                     </div>
-                    <!-- /.nav-tabs-custom -->
+
+                    @if($user->properties->isEmpty())
+                        <div class="pr-empty">
+                            <i class="fas fa-building"></i>
+                            <h3>No buildings yet</h3>
+                            <p>Add a building from the Dashboard's Manage Properties tab and it will appear here.</p>
+                            <a class="btn btn-primary" href="{{ route('portal.index') }}">Go to Dashboard</a>
+                        </div>
+                    @else
+                    <div class="pr-building-grid" id="propertyList">
+                        @foreach($user->properties->sortBy(fn($p) => $p->getAddress()) as $property)
+                            @php($sum = $summaries->get($property->id))
+                            <a class="pr-building" href="{{ route('singleBuildingProfile', ['buildingid' => $property->id]) }}"
+                               data-filter="{{ strtolower($property->getAddress() . ' ' . $property->bbl) }}">
+                                <div class="pr-building-photo">
+                                    @if($property->photo)
+                                        <img src="{{ $property->photo }}" alt="Photo of {{ $property->house_number }} {{ $property->stname }}" loading="lazy">
+                                    @else
+                                        <span class="pr-building-initial"><i class="fas fa-building"></i></span>
+                                    @endif
+                                </div>
+                                <div class="pr-building-body">
+                                    <div class="pr-building-address">{{ $property->house_number }} {{ $property->stname }}</div>
+                                    <div class="pr-building-meta">{{ \App\Helpers\Helper::getBoroName($property->boro) }}{{ $property->zipcode ? ', NY ' . $property->zipcode : '' }}</div>
+                                    <div class="pr-building-ids">BIN {{ $property->bin ?: '—' }} · BBL {{ $property->bbl ?: '—' }}</div>
+                                    @if($sum)
+                                        <div class="pr-building-stats">
+                                            <span class="{{ (int) $sum->dob_violations_count ? 'is-alert' : '' }}">{{ (int) $sum->dob_violations_count }} DOB</span>
+                                            <span class="{{ (int) $sum->hpd_violations_count ? 'is-alert' : '' }}">{{ (int) $sum->hpd_violations_count }} HPD</span>
+                                            <span class="{{ (int) $sum->ecb_hearings_count ? 'is-warn' : '' }}">{{ (int) $sum->ecb_hearings_count }} {{ (int) $sum->ecb_hearings_count === 1 ? 'hearing' : 'hearings' }}</span>
+                                        </div>
+                                    @elseif(!$property->sync_at)
+                                        <div class="pr-building-stats"><span class="is-info"><i class="fas fa-sync-alt fa-spin"></i> Syncing</span></div>
+                                    @endif
+                                </div>
+                                <span class="pr-building-go" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+                            </a>
+                        @endforeach
+                    </div>
+                    <p class="pr-filter-empty" id="prBuildingNone" hidden>No buildings match that filter.</p>
+                    @endif
                 </div>
 {{--                <!-- /.col -->--}}
 {{--                <div class="col-md-4 col-lg-4 col-sm-12 d-none">--}}
@@ -510,17 +510,18 @@
     <script>
 
         $(function () {
-            $('#resultstable').DataTable({
-                "paging": true,
-                "lengthChange": true,
-                "searching": false,
-                "ordering": true,
-                "info": true,
-                "autoWidth": true,
-                "responsive": true,
-                "pageLength": 50,
-
-
+            // Building filter (replaces the old two-column table)
+            var $cards = $('#propertyList .pr-building');
+            $('#prBuildingFilter').on('input', function () {
+                var q = $.trim($(this).val()).toLowerCase();
+                var shown = 0;
+                $cards.each(function () {
+                    var hit = q === '' || String($(this).data('filter')).indexOf(q) !== -1;
+                    $(this).toggle(hit);
+                    if (hit) shown++;
+                });
+                $('#prBuildingShown').text(shown);
+                $('#prBuildingNone').prop('hidden', shown !== 0);
             });
 
         });
