@@ -221,6 +221,10 @@ class UserController extends Controller
             'address'          => 'sometimes|nullable|string|max:255',
             'contact_number'   => 'sometimes|nullable|string|max:255',
             'password'         => 'sometimes|nullable|string|min:6',
+            // Kept for existing mobile/app callers: their own push token and
+            // an already-uploaded profile photo path.
+            'fcm_token'        => 'sometimes|nullable|string|max:255',
+            'photo'            => ['sometimes', 'nullable', 'string', 'max:255', 'regex:#^/photos/[A-Za-z0-9._-]+$#'],
         ]);
 
         if (!empty($data['password'])) {

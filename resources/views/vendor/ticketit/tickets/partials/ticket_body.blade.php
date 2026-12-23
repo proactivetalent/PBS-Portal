@@ -32,7 +32,7 @@
     </div>
 </div>
 
-{!! clean($ticket->html) !!}
+{!! clean($ticket->html, 'ticket') !!}
 
 
 

@@ -169,17 +169,22 @@ class PropertySearchController extends Controller
         // property (owner id, dedicated-contact name/phone/address, photo and
         // 31 eager-loaded datasets) when called with no filters. It now needs a
         // filter, returns at most 25 rows, and only public address fields.
+        // No type rules on purpose: existing callers send boro and bin as
+        // numbers or strings (see API_README), and both must keep working.
         $request->validate([
-            'house_number' => 'nullable|string|max:20',
-            'boro'         => 'nullable|string|max:20',
-            'stname'       => 'nullable|string|min:2|max:100',
-            'bin'          => 'nullable|digits:7',
+            'house_number' => 'nullable|max:20',
+            'boro'         => 'nullable|max:20',
+            'stname'       => 'nullable|max:100',
+            'bin'          => 'nullable|max:20',
         ]);
 
-        if (!$request->filled('bin') && !$request->filled('stname')) {
+        $hasFilter = $request->filled('bin')
+            || $request->filled('stname')
+            || ($request->filled('house_number') && $request->filled('boro'));
+        if (!$hasFilter) {
             return response()->json([
                 'success' => false,
-                'message' => 'Provide a BIN or a street name to search.',
+                'message' => 'Provide a BIN, a street name, or a house number and borough.',
             ], 422);
         }
 
@@ -192,7 +197,7 @@ class PropertySearchController extends Controller
             $query->where('boro', $request->input('boro'));
         }
         if ($request->filled('stname')) {
-            $term = addcslashes($request->input('stname'), '%_\\');
+            $term = addcslashes((string) $request->input('stname'), '%_\\');
             $query->where('stname', 'ILIKE', '%' . $term . '%');
         }
         if ($request->filled('bin')) {
@@ -201,7 +206,9 @@ class PropertySearchController extends Controller
 
         // select() replaces the model's 31 default count subqueries; only()
         // guarantees no other attribute (owner, contact, photo) is returned.
-        $public = ['bin', 'bbl', 'boro', 'block', 'lot', 'house_number', 'stname', 'zipcode', 'lat', 'lng'];
+        // 'id' kept so existing callers' response shape doesn't break; the
+        // owner (user_id), contact name/phone/address and photo are dropped.
+        $public = ['id', 'bin', 'bbl', 'boro', 'block', 'lot', 'house_number', 'stname', 'zipcode', 'lat', 'lng'];
         $results = $query->select($public)
             ->limit(200)
             ->get()

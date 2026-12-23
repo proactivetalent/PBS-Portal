@@ -6,7 +6,7 @@
                 <div>{!! $comment->created_at->diffForHumans() !!}</div>
             </div>
             <div class="card-body pb-0">
-                {!! clean($comment->html) !!}
+                {!! clean($comment->html, 'ticket') !!}
             </div>
         </div>
     @endforeach
