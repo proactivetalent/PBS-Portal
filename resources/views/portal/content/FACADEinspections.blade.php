@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'DOB', 'title' => 'Facade Filings', 'subtitle' => 'Track and manage facade inspection filings and compliance for your properties.'])
 @stop
 
 @section('content')

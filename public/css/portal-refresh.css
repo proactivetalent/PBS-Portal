@@ -407,3 +407,148 @@ html body .main-footer a.text-muted:hover {
     html body .content-wrapper .card-header { padding: .7rem .85rem; }
     html body .content-wrapper .info-box-number { font-size: 1.25rem; }
 }
+
+/* =====================================================================
+ * Phase 2 — table toolbar, filter/export buttons, empty states, headings
+ * ===================================================================== */
+
+/* Status filter buttons (ALL / OPEN / CLOSED …): compact segmented control */
+html body .content-wrapper .dataTables_wrapper > .row.mb-3 > .dt-buttons {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    max-width: 100% !important;
+    width: auto !important;
+    flex-wrap: wrap;
+    gap: 2px;
+    background: #eef1f0;
+    border-radius: var(--pr-radius-sm);
+    padding: 4px !important;
+    margin-left: 15px;
+}
+html body .content-wrapper .dataTables_wrapper > .row.mb-3 > .dt-buttons > .btn {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: var(--pr-slate) !important;
+    font-size: .78rem;
+    letter-spacing: .03em;
+    padding: .35rem .9rem !important;
+    box-shadow: none !important;
+}
+html body .content-wrapper .dataTables_wrapper > .row.mb-3 > .dt-buttons > .btn:hover {
+    color: var(--pr-ink) !important;
+    background: rgba(255, 255, 255, .6) !important;
+}
+html body .content-wrapper .dataTables_wrapper > .row.mb-3 > .dt-buttons > .btn.active {
+    background: var(--pr-surface) !important;
+    color: var(--pr-ink) !important;
+    box-shadow: 0 1px 2px rgba(31, 38, 36, .12) !important;
+}
+
+/* Export buttons (Copy / Excel / CSV / PDF): small icon buttons */
+html body .content-wrapper .dataTables_wrapper .text-center > .dt-buttons {
+    display: inline-flex;
+    gap: 4px;
+}
+html body .content-wrapper .dataTables_wrapper .text-center > .dt-buttons > .btn {
+    flex: 0 0 auto;
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line-strong) !important;
+    border-radius: var(--pr-radius-sm) !important;
+    color: var(--pr-slate) !important;
+    padding: .25rem .55rem !important;
+}
+html body .content-wrapper .dataTables_wrapper .text-center > .dt-buttons > .btn i {
+    font-size: .95rem !important;
+}
+html body .content-wrapper .dataTables_wrapper .text-center > .dt-buttons > .btn:hover {
+    color: var(--pr-charcoal) !important;
+    border-color: var(--pr-muted) !important;
+}
+
+/* Tighter rows, quieter repeated footer header */
+html body .content-wrapper .table td {
+    padding: .6rem .75rem;
+}
+html body .content-wrapper .table tfoot th {
+    background: transparent !important;
+    color: var(--pr-muted) !important;
+    font-size: .72rem;
+    font-weight: 500 !important;
+    border-top: 1px solid var(--pr-line-strong) !important;
+}
+
+/* Empty table */
+html body .content-wrapper table.dataTable td.dataTables_empty {
+    padding: 2.25rem 1rem !important;
+    color: var(--pr-muted);
+    background: #fbfcfb !important;
+    text-align: center;
+}
+html body .content-wrapper table.dataTable td.dataTables_empty::before {
+    content: "\2713";
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    line-height: 2rem;
+    margin: 0 auto .5rem;
+    border-radius: 50%;
+    background: var(--pr-mint-soft);
+    color: var(--pr-mint-ink);
+    font-weight: 700;
+}
+
+/* "Processing…" indicator */
+html body .content-wrapper div.dataTables_processing {
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-radius) !important;
+    box-shadow: var(--pr-shadow-lg) !important;
+    color: var(--pr-slate);
+}
+
+/* Cards nested inside tab panes: drop the second frame */
+html body .content-wrapper .tab-pane > .card {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Page heading (portal/partials/page-header) */
+html body .pr-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: .25rem .5rem .5rem;
+}
+html body .pr-page-header .pr-eyebrow {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--pr-mint-ink);
+    background: var(--pr-mint-soft);
+    border-radius: 999px;
+    padding: .15rem .6rem;
+    margin-bottom: .35rem;
+}
+html body .pr-page-header h1 {
+    margin: 0;
+    color: var(--pr-ink) !important;
+    font-size: 1.5rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -.01em;
+}
+html body .pr-page-header p {
+    margin: .25rem 0 0;
+    color: var(--pr-muted);
+    font-size: .88rem;
+    max-width: 62ch;
+}
+@media (max-width: 768px) {
+    html body .pr-page-header h1 { font-size: 1.25rem !important; }
+    html body .content-wrapper .dataTables_wrapper > .row.mb-3 > .dt-buttons { margin-left: 0; }
+}

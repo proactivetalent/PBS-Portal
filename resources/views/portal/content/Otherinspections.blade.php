@@ -11,6 +11,7 @@
 @endsection
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'Inspections', 'title' => 'Other Inspections', 'subtitle' => 'Track and manage other property inspections and compliance items.'])
 @stop
 
 

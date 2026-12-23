@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'FDNY', 'title' => 'FDNY COF Permits', 'subtitle' => 'Track and manage FDNY Certificate of Fitness (COF) permits for your properties.'])
 @stop
 
 @section('content')

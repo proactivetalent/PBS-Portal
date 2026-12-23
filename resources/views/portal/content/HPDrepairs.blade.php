@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'HPD', 'title' => 'HPD Repairs', 'subtitle' => 'Monitor and manage HPD emergency repairs and compliance for your properties.'])
 @stop
 
 @section('content')

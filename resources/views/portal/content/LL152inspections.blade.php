@@ -59,7 +59,7 @@
 @endsection
 
 @section('content_header')
-    <h1 class="m-0 text-dark"><i class="fas fa-calendar"></i> Calendar</h1>
+    @include('portal.partials.page-header', ['eyebrow' => 'Local Law', 'title' => 'LL152 Inspections', 'subtitle' => 'Monitor and manage Local Law 152 (gas piping) inspections and compliance for your properties.'])
 @stop
 
 

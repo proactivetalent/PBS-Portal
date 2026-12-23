@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'DOB', 'title' => 'DOB Permits', 'subtitle' => 'Track and manage Department of Buildings permits for your properties.'])
 @stop
 
 @section('content')

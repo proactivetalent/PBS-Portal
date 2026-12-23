@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => '311', 'title' => '311 Service Requests', 'subtitle' => 'Monitor and manage 311 service requests for your properties.'])
 @stop
 
 @section('content')

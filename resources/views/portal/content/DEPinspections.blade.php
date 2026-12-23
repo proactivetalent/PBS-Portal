@@ -6,6 +6,7 @@
 @section('plugins.Datatables', true)
 
 @section('content_header')
+    @include('portal.partials.page-header', ['eyebrow' => 'DEP', 'title' => 'DEP Boiler Inspections', 'subtitle' => 'Monitor and manage DEP boiler inspections and permits for your properties.'])
 @stop
 
 @section('content')
