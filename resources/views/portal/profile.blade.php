@@ -342,7 +342,7 @@
                                     <div class="card-header p-2">
                                         <ul class="nav nav-pills">
                                             <li class="nav-item"><a class="nav-link active" href="#notifications"
-                                                                    data-toggle="tab">Notifications</a></li>
+                                                                    data-toggle="tab">Alerts</a></li>
                                             <li class="nav-item"><a class="nav-link" href="#reminders"
                                                                     data-toggle="tab">Reminders</a>
                                             </li>
@@ -356,13 +356,12 @@
                                                 <h3 class="sr-only">Notification Settings</h3>
                                                 <div class="card card-secondary">
                                                     <div class="card-header">
-                                                        <h3 class="card-title"><i class="fas fa-mail-bulk"></i>Notifications
+                                                        <h3 class="card-title"><i class="fas fa-bell mr-1"></i> How you get building alerts
                                                         </h3>
                                                     </div>
                                                     <!-- /.card-header -->
                                                     <div class="card-body">
-                                                        <strong><i class="fas fa-clock"></i> Get notification
-                                                            by</strong> <br/>
+                                                        <strong>Send my alerts by</strong> <br/>
                                                         <div class="btn-group btn-group-toggle" data-toggle="buttons">
                                                             <label class="btn btn-secondary">
                                                                 <input type="radio" name="notificationsentby"
@@ -384,6 +383,14 @@
                                                                         class="fas fa-reply-all"></i> Both
                                                             </label>
                                                         </div>
+                                                        <ul class="pr-choice-help">
+                                                            <li><b>Email</b>: one summary email each morning (7 AM) with what changed at your buildings, plus an instant email for urgent items such as stop-work or vacate orders, FDNY violation orders, Class C HPD violations and hearings in the next 7 days.</li>
+                                                            <li><b>App</b>: no alert emails. Updates stay in the portal and the PBS app.</li>
+                                                            <li><b>Both</b>: the emails above, plus updates in the app.</li>
+                                                        </ul>
+                                                        @if(!in_array($user->notifySettings->sent_by, ['email', 'app', 'both'], true))
+                                                            <p class="pr-choice-note"><i class="fas fa-info-circle"></i> You haven't picked yet, so you get the morning summary email only. Choose an option and save to change that.</p>
+                                                        @endif
                                                         <hr>
                                                         <br/>
                                                         {{--                                                        <div id="notificationgroup">--}}
@@ -452,12 +459,9 @@
                                                         {{--                                                        </div>--}}
                                                     </div>
                                                     <button id="editnotifications"
-                                                            class="btn btn-secondary btn-block"><b>Edit Notification
-                                                            Options</b></button>
+                                                            class="btn btn-secondary btn-block"><b>Change alert settings</b></button>
                                                     <button id="savenotifications"
-                                                            class="btn btn-primary btn-block d-none"><b>Save
-                                                            Notification
-                                                            Options</b></button>
+                                                            class="btn btn-primary btn-block d-none"><b>Save alert settings</b></button>
                                                     <!-- /.card-body -->
                                                 </div>
                                             </div>
@@ -465,13 +469,12 @@
                                                 <h3 class="sr-only">Reminder Settings</h3>
                                                 <div class="card card-secondary">
                                                     <div class="card-header">
-                                                        <h3 class="card-title"><i class="fas fa-clock"></i>Reminders
+                                                        <h3 class="card-title"><i class="fas fa-clock mr-1"></i> How you get deadline reminders
                                                         </h3>
                                                     </div>
                                                     <!-- /.card-header -->
                                                     <div class="card-body">
-                                                        <strong><i class="fas fa-clock"></i> Get reminders
-                                                            by</strong> <br/>
+                                                        <strong>Send my reminders by</strong> <br/>
                                                         <div class="btn-group btn-group-toggle" data-toggle="buttons">
                                                             <label class="btn btn-secondary">
                                                                 <input type="radio" name="remindersentby"
@@ -491,6 +494,11 @@
                                                                         class="fas fa-reply-all"></i> Both
                                                             </label>
                                                         </div>
+                                                        <ul class="pr-choice-help">
+                                                            <li><b>Email</b>: reminder emails ahead of boiler, facade and permit deadlines, and for inspections you added yourself.</li>
+                                                            <li><b>App</b>: no reminder emails. Reminders stay in the portal and the PBS app.</li>
+                                                            <li><b>Both</b>: reminder emails plus reminders in the app.</li>
+                                                        </ul>
                                                         <hr>
                                                         <br/>
                                                         {{--                                                        <div id="remindergroup">--}}
@@ -556,11 +564,9 @@
                                                         {{--                                                        </div>--}}
                                                     </div>
                                                     <button id="editreminders"
-                                                            class="btn btn-secondary btn-block"><b>Edit Reminder
-                                                            Options</b></button>
+                                                            class="btn btn-secondary btn-block"><b>Change reminder settings</b></button>
                                                     <button id="savereminders"
-                                                            class="btn btn-primary btn-block d-none"><b>Save Reminder
-                                                            Options</b></button>
+                                                            class="btn btn-primary btn-block d-none"><b>Save reminder settings</b></button>
                                                     <!-- /.card-body -->
                                                 </div>
                                             </div>
