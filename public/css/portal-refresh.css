@@ -1049,3 +1049,18 @@ html body .content-wrapper .custom-control-input:checked ~ .custom-control-label
 html body .content-wrapper .custom-control-input:focus ~ .custom-control-label::before {
     box-shadow: 0 0 0 3px rgba(110, 166, 101, .25) !important;
 }
+
+/* Colour-coded status labels (public/js/portal-refresh.js) */
+html body .content-wrapper .pr-status {
+    display: inline-block;
+    border-radius: 999px;
+    padding: .15rem .6rem;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    white-space: nowrap;
+}
+html body .content-wrapper .pr-st-alert { background: var(--pr-danger-soft); color: var(--pr-danger); }
+html body .content-wrapper .pr-st-warn { background: var(--pr-warning-soft); color: var(--pr-warning); }
+html body .content-wrapper .pr-st-ok { background: var(--pr-mint-soft); color: var(--pr-mint-ink); }
+html body .content-wrapper .pr-st-neutral { background: #eef1f0; color: var(--pr-slate); }
