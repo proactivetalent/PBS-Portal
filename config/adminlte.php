@@ -377,7 +377,7 @@ return [
                     'level' => '3',
                 ],
                 [
-                    'text' => 'Calender',
+                    'text' => 'Calendar',
                     'url' => 'portal/calender',
                     'icon' => 'fas fa-fw fa-calendar-alt',
                     'level' => '3',
