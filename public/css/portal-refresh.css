@@ -1129,3 +1129,12 @@ html body .content-wrapper table.dataTable thead > tr > th.sorting_asc,
 html body .content-wrapper table.dataTable thead > tr > th.sorting_desc {
     padding-right: 28px !important;
 }
+/* Collapsed menu: let the page use the space the menu gave up. */
+@media (min-width: 769px) {
+    html body.sidebar-collapse .wrapper .content-wrapper,
+    html body.sidebar-collapse .wrapper .main-footer,
+    html body.sidebar-collapse .wrapper .main-header.navbar {
+        margin-left: 80px !important;
+        width: calc(100% - 80px) !important;
+    }
+}
