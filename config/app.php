@@ -157,7 +157,7 @@ return [
         /*
          * Package Service Providers...
          */
-        \Kordy\Ticketit\TicketitServiceProvider::class,
+        App\Providers\TicketitServiceProvider::class, // wraps the ticketit package provider
 
         /*
          * Application Service Providers...

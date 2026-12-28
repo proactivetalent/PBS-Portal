@@ -20,6 +20,17 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(resource_path('views/vendor/ticketit'), 'ticketit');
 
+        // Web requests keep their database connection open between pages.
+        // Console commands (scheduler, queue) open and close their own.
+        // Skipped while the config is being cached, or "off" would be saved for the website too.
+        if ($this->app->runningInConsole() && !in_array('config:cache', $_SERVER['argv'] ?? [], true) && !in_array('optimize', $_SERVER['argv'] ?? [], true)) {
+            foreach (array_keys((array) config('database.connections')) as $name) {
+                if (config("database.connections.$name.driver") === 'pgsql') {
+                    config(["database.connections.$name.options." . \PDO::ATTR_PERSISTENT => false]);
+                }
+            }
+        }
+
     }
 
     /**
