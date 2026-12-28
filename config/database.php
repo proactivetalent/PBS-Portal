@@ -80,11 +80,13 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
             // The database is a long network hop away. By default each query is
             // three round trips (prepare, run, clean up); this makes it one.
-            // Web requests also reuse their connection. Set either to false in
+            // Requests also reuse their connection (AppServiceProvider turns
+            // that off for console commands; do not test PHP_SAPI here, because this
+            // file is cached from the console). Set either to false in
             // .env to go back.
             'options' => extension_loaded('pdo_pgsql') ? [
                 PDO::PGSQL_ATTR_DISABLE_PREPARES => (bool) env('DB_DISABLE_PREPARES', true),
-                PDO::ATTR_PERSISTENT => PHP_SAPI !== 'cli' && (bool) env('DB_PERSISTENT', true),
+                PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', true),
             ] : [],
         ],
 
@@ -103,11 +105,13 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
             // The database is a long network hop away. By default each query is
             // three round trips (prepare, run, clean up); this makes it one.
-            // Web requests also reuse their connection. Set either to false in
+            // Requests also reuse their connection (AppServiceProvider turns
+            // that off for console commands; do not test PHP_SAPI here, because this
+            // file is cached from the console). Set either to false in
             // .env to go back.
             'options' => extension_loaded('pdo_pgsql') ? [
                 PDO::PGSQL_ATTR_DISABLE_PREPARES => (bool) env('DB_DISABLE_PREPARES', true),
-                PDO::ATTR_PERSISTENT => PHP_SAPI !== 'cli' && (bool) env('DB_PERSISTENT', true),
+                PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', true),
             ] : [],
         ],
 
