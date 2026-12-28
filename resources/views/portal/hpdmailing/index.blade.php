@@ -41,10 +41,10 @@
 				</thead>
 				<tbody>
 				@foreach($properties as $property)
-					@foreach($property->hpdMailings()->get() as $mailing)
+					@foreach($property->hpdMailings as $mailing)
 						<tr>
 							<td>{{$mailing->id}}</td>
-							<td>{{$mailing->property->getAddress()}}</td>
+							<td>{{$property->getAddress()}}</td>
 							<td>@if($mailing->status==1)<span class="pr-pill pr-pill-ok"><i class="fas fa-check"></i> Completed</span>@else<span class="pr-pill pr-pill-busy"><i class="fas fa-hourglass-half"></i> Processing</span>@endif</td>
 							<td>{{$mailing->mailing_notice}}</td>
 							<td>{{$mailing->created_at}}</td>

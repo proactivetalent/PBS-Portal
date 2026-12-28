@@ -16,7 +16,7 @@ class HpdAnnualMailingController extends Controller
      */
     public function index()
     {
-        $properties = Auth::user()->properties()->withoutAll(['address', 'hpdMailings'])->get();
+        $properties = Auth::user()->properties()->withoutAll()->with('hpdMailings.files')->get();
         return view('portal.hpdmailing.index')->withProperties($properties);
 
     }

@@ -71,7 +71,9 @@ class HpdAnnualMailing extends Model
 
     public function property()
     {
-        return $this->belongsTo(Property::class, 'property_id', 'id');
+        // Only the building itself: without this, every mailing loads the
+        // building's full violation, permit and complaint history.
+        return $this->belongsTo(Property::class, 'property_id', 'id')->withoutAll();
     }
 
     public function files()
