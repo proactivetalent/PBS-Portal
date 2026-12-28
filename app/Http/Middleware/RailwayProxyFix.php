@@ -17,7 +17,7 @@ class RailwayProxyFix
     public function handle(Request $request, Closure $next)
     {
         // Only apply fixes on Railway environment
-        if (env('RAILWAY_ENVIRONMENT_ID') || str_contains(env('APP_URL', ''), 'railway.app')) {
+        if (config('services.railway_environment') || str_contains((string) config('app.url'), 'railway.app')) {
             // Force HTTPS detection
             $request->server->set('HTTPS', 'on');
             $request->server->set('REQUEST_SCHEME', 'https');
@@ -29,7 +29,7 @@ class RailwayProxyFix
             
             // Ensure Laravel detects the correct URL
             if (!$request->header('X-Forwarded-Host')) {
-                $host = parse_url(env('APP_URL'), PHP_URL_HOST);
+                $host = parse_url(config('app.url'), PHP_URL_HOST);
                 if ($host) {
                     $request->headers->set('X-Forwarded-Host', $host);
                 }

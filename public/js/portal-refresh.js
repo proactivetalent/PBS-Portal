@@ -56,3 +56,44 @@
         try { decorate(settings.nTable); } catch (err) { /* never break a page */ }
     });
 })(window.jQuery);
+
+/*
+ * Smooth page changes: show tables once they are set up, and give a click an
+ * immediate response with a thin bar across the top.
+ */
+(function (w, d, $) {
+    'use strict';
+    var root = d.documentElement;
+    function reveal() { root.classList.remove('pr-boot'); }
+    if ($) { $(function () { w.setTimeout(reveal, 0); }); } else { reveal(); }
+
+    var bar = d.createElement('div');
+    bar.id = 'pr-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    d.body.appendChild(bar);
+    var timer;
+    function stop() { w.clearTimeout(timer); root.classList.remove('pr-going'); }
+
+    d.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || a.target || a.hasAttribute('download') || a.getAttribute('data-toggle')) { return; }
+        var url;
+        try { url = new URL(a.href, w.location.href); } catch (err) { return; }
+        if (url.origin !== w.location.origin || !/^http/.test(url.protocol)) { return; }
+        if (url.pathname === w.location.pathname && url.search === w.location.search) { return; }
+        root.classList.add('pr-going');
+        w.clearTimeout(timer);
+        timer = w.setTimeout(stop, 10000); // file downloads never leave the page
+    });
+    w.addEventListener('pageshow', stop);
+
+    // Keep the menu where it was on long menus.
+    var side = d.querySelector('.main-sidebar');
+    if (side && w.innerWidth > 768) {
+        try {
+            side.scrollTop = +w.sessionStorage.getItem('pr-side') || 0;
+            w.addEventListener('pagehide', function () { w.sessionStorage.setItem('pr-side', side.scrollTop); });
+        } catch (err) { /* storage blocked */ }
+    }
+})(window, document, window.jQuery);

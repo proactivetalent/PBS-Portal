@@ -157,7 +157,7 @@ class LoginController extends Controller
             return $response;
         }
 
-        $frontendUrl = env('NEXTJS_FRONTEND_URL', 'https://pbs.nyc');
+        $frontendUrl = config('services.frontend_url');
         return redirect($frontendUrl);
     }
 }

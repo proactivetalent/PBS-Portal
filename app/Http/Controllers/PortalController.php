@@ -101,8 +101,10 @@ class PortalController extends Controller
     public function profile()
     {
         $user = auth()->user();
+        // The dashboard only lists addresses; its totals come from
+        // property_active_summary, so no violation history is loaded here.
         $user->load(['properties' => function ($query) {
-            $query->withoutAll(['address', 'ecbViolations', 'dobComplaints']);
+            $query->withoutAll();
         }]);
         return view('portal.profile', compact('user'));
     }

@@ -99,9 +99,24 @@
         }
     </style>
     {{-- Portal refresh, phase 1: presentation only. Remove this line to roll back. --}}
-    <link rel="stylesheet" href="{{ asset('css/portal-refresh.css') }}?v=20261228b">
+    <link rel="stylesheet" href="{{ asset('css/portal-refresh.css') }}?v=20261228c">
     {{-- Colour-coded status labels in tables (presentation only). Remove to turn off. --}}
-    <script src="{{ asset('js/portal-refresh.js') }}?v=20261228b" defer></script>
+    <script src="{{ asset('js/portal-refresh.js') }}?v=20261228c" defer></script>
+
+    {{-- Smooth page changes. Tables stay hidden until they are set up (2.5s at most). --}}
+    <script>document.documentElement.classList.add('pr-boot');setTimeout(function(){document.documentElement.classList.remove('pr-boot')},2500);</script>
+    {{-- Chrome/Edge: get a menu page ready while the pointer rests on its link.
+         Menu and building links only: these are plain read-only pages. --}}
+    <script type="speculationrules">
+    {"prerender":[{"where":{"and":[
+        {"or":[{"selector_matches":".main-sidebar .nav-link"},{"href_matches":"/portal/buildingProfiles/*"}]},
+        {"href_matches":"/portal*"},
+        {"not":{"selector_matches":".has-treeview > .nav-link, [target], [data-method]"}},
+        {"not":{"href_matches":"/portal/calender"}},
+        {"not":{"href_matches":"/portal/*logout*"}},
+        {"not":{"href_matches":"/portal/*impersonate*"}}
+    ]},"eagerness":"moderate"}]}
+    </script>
 
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-563Q5G8V"
