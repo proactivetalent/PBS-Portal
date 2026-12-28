@@ -5,8 +5,17 @@
 
 @section('plugins.Datatables', true)
 
+{{-- Keep every PHP line of this page in the one block below. Adding a one-line
+     php directive above it breaks the page heading (Blade merges the two). --}}
+@php
+    $firstName = trim(explode(' ', trim((string) $user->name))[0] ?? '');
+    if(!$user->notifySettings) {$user->notifySettings()->create(); $user->load('notifySettings');}
+    if(!$user->reminderSettings){ $user->reminderSettings()->create(); $user->load('reminderSettings');}
+    if(!$user->summarySettings) {$user->summarySettings()->create(); $user->load('summarySettings');}
+    $propers = \DB::table('property_active_summary')->where('user_id',$user->id)->get();
+@endphp
+
 @section('content_header')
-    @php($firstName = trim(explode(' ', trim((string) $user->name))[0] ?? ''))
     @include('portal.partials.page-header', [
         'eyebrow' => 'Dashboard',
         'title' => $firstName !== '' ? 'Welcome back, ' . $firstName : 'Dashboard',
@@ -14,14 +23,7 @@
     ])
 @stop
 
-@php
-    if(!$user->notifySettings) {$user->notifySettings()->create(); $user->load('notifySettings');}
-    if(!$user->reminderSettings){ $user->reminderSettings()->create(); $user->load('reminderSettings');}
-    if(!$user->summarySettings) {$user->summarySettings()->create(); $user->load('summarySettings');}
-@endphp
-
 @section('content')
-    @php($propers = \DB::table('property_active_summary')->where('user_id',$user->id)->get())
     <section class="content">
         <div class="container-fluid">
             @include('portal.partials.dashboard-kpis', ['propers' => $propers, 'propertyCount' => $user->properties->count()])

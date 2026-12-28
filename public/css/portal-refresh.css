@@ -1094,3 +1094,38 @@ html body .content-wrapper i[style*="color: orange"] { color: var(--pr-warning) 
 /* Info / warning buttons: readable text on their fill */
 html body .btn-info { background: var(--pr-info) !important; border-color: var(--pr-info) !important; color: #fff !important; }
 html body .btn-warning { background: #f0b429 !important; border-color: #f0b429 !important; color: var(--pr-ink) !important; }
+
+/* ---------- Live fixes, December 28 ---------- */
+/* Menu: the layout forces the sidebar to height:auto, which collapses the
+   scrollbar plugin's absolutely positioned layers to 1px and hides every link.
+   The outer .main-sidebar already scrolls, so let the layers flow normally. */
+@media (min-width: 769px) {
+    html body .main-sidebar .sidebar .os-padding,
+    html body .main-sidebar .sidebar .os-viewport,
+    html body .main-sidebar .sidebar .os-content {
+        position: static !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    html body .main-sidebar .sidebar .os-content { padding: 0 !important; }
+    html body .main-sidebar .sidebar > .os-scrollbar,
+    html body .main-sidebar .sidebar > .os-resize-observer-host,
+    html body .main-sidebar .sidebar > .os-content-glue { display: none !important; }
+}
+/* Top bar is white now: account name and menu button need dark text. */
+html body .main-header.navbar.navbar-expand .navbar-nav .nav-link,
+html body .main-header.navbar.navbar-expand .navbar-nav .nav-link > span,
+html body .main-header.navbar.navbar-expand .navbar-nav .nav-link > i {
+    color: var(--pr-slate) !important;
+}
+html body .main-header.navbar.navbar-expand .navbar-nav .nav-link:hover,
+html body .main-header.navbar.navbar-expand .navbar-nav .nav-link:hover > span,
+html body .main-header.navbar.navbar-expand .navbar-nav .nav-link:hover > i {
+    color: var(--pr-charcoal) !important;
+}
+/* Tables: keep the sort arrows clear of the column names. */
+html body .content-wrapper table.dataTable thead > tr > th.sorting,
+html body .content-wrapper table.dataTable thead > tr > th.sorting_asc,
+html body .content-wrapper table.dataTable thead > tr > th.sorting_desc {
+    padding-right: 28px !important;
+}
