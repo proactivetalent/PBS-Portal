@@ -187,7 +187,7 @@ class AlertDispatcher
 
     protected function execute(array $plan, string $channel): void
     {
-        $max = (int) env('ALERTS_MAX_EMAILS_PER_RUN', 300);
+        $max = (int) config('alerts.max_emails_per_run', 300);
         if (count($plan) > $max) {
             $this->report['aborted'] = true;
             Log::critical("Alerts {$channel}: run would send " . count($plan) . " emails (limit {$max}). Nothing sent. Check the sync before raising ALERTS_MAX_EMAILS_PER_RUN.");
@@ -195,7 +195,7 @@ class AlertDispatcher
         }
 
         $this->runId = now()->format('Ymd-His') . '-' . $channel;
-        $allow = collect(explode(',', (string) env('ALERTS_ONLY_TO', '')))
+        $allow = collect(explode(',', (string) config('alerts.only_to', '')))
             ->map(fn ($e) => strtolower(trim($e)))->filter()->flip();
 
         foreach ($plan as $userId => $item) {

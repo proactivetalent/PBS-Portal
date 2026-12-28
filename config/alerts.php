@@ -39,6 +39,14 @@ return [
     // day is paused for the rest of the day and logged for review.
     'max_emails_per_user_per_day' => (int) env('ALERTS_MAX_EMAILS_PER_DAY', 10),
 
+    // Safety cap: a single run that would send more than this sends nothing.
+    'max_emails_per_run' => (int) env('ALERTS_MAX_EMAILS_PER_RUN', 300),
+
+    // Comma-separated addresses. In live mode only these get mail.
+    // Read here (not with env() at send time) so it still applies when the
+    // configuration is cached.
+    'only_to' => (string) env('ALERTS_ONLY_TO', ''),
+
     // Keep writing to the legacy alert_collector table (only the old
     // SendAlerts command reads it). Off by default so it stops growing.
     'legacy_collector' => (bool) env('ALERTS_LEGACY_COLLECTOR', false),
@@ -48,7 +56,7 @@ return [
     // Honour per-agency on/off flags in user_notify_settings / user_reminder_settings,
     // but only on rows where the member chose them in Settings
     // (agency_flags_set_at is set). Older rows carry flags nobody picked.
-'respect_agency_flags' => (bool) env('ALERTS_RESPECT_AGENCY_FLAGS', true),
+    'respect_agency_flags' => (bool) env('ALERTS_RESPECT_AGENCY_FLAGS', true),
 
     /*
     | Per dataset: label shown in emails, agency, the member setting flag that

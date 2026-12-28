@@ -21,7 +21,7 @@ Replaces the old `mail:sendalerts` bulk sender (paused since 2026-10-14).
 |---|---|
 | `ALERTS_MODE` | `off`: records nothing and sends nothing |
 | Dry run (`ALERTS_MODE=dryrun`) | Builds every email but writes it to `storage/app/alerts-dryrun/` instead of sending |
-| `ALERTS_ONLY_TO` | Comma-separated emails. In live mode, only these get mail; everyone else is logged as `held` |
+| `ALERTS_ONLY_TO` | Comma-separated emails (applies with or without config caching; run `php artisan config:clear` after changing it). In live mode, only these get mail; everyone else is logged as `held` |
 | Old backlog | `alert_collector` is never read by the new system. `mail:sendalerts` refuses to run |
 | New building | Silent for its first full sync and for 48 hours after it is added, so its history is not emailed |
 | Old records | A "new" record dated more than 14 days ago (`ALERTS_MAX_AGE_DAYS`) is never emailed |
