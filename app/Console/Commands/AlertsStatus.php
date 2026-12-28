@@ -16,7 +16,7 @@ class AlertsStatus extends Command
     public function handle()
     {
         $since = now()->subHours((int) $this->option('hours'));
-        $this->info('Mode: ' . config('alerts.mode') . '   Only to: ' . (env('ALERTS_ONLY_TO') ?: '(everyone)'));
+        $this->info('Mode: ' . config('alerts.mode') . '   Only to: ' . (config('alerts.only_to') ?: '(everyone)'));
 
         $this->table(['status', 'reason', 'severity', 'count'], DB::table('alert_events')
             ->select('status', 'suppress_reason', 'severity', DB::raw('count(*) as n'))
