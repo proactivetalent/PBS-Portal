@@ -1138,3 +1138,23 @@ html body .content-wrapper table.dataTable thead > tr > th.sorting_desc {
         width: calc(100% - 80px) !important;
     }
 }
+
+/* ---------- Smooth page changes ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
+@media (min-width: 769px) {
+    html body .main-sidebar { view-transition-name: pr-side; }
+    html body .main-header.navbar { view-transition-name: pr-top; }
+    ::view-transition-group(pr-side), ::view-transition-old(pr-side), ::view-transition-new(pr-side),
+    ::view-transition-group(pr-top), ::view-transition-old(pr-top), ::view-transition-new(pr-top) { animation-duration: 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+}
+html.pr-boot body .content-wrapper table { visibility: hidden; }
+#pr-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 2000;
+    background: var(--pr-mint); transform: scaleX(0); transform-origin: 0 50%;
+    opacity: 0; pointer-events: none;
+}
+html.pr-going #pr-progress { opacity: 1; transform: scaleX(.85); transition: transform 2.5s cubic-bezier(.1, .7, .2, 1); }

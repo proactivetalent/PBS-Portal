@@ -50,7 +50,7 @@ return [
     */
 
     'google_fonts' => [
-        'allowed' => true,
+        'allowed' => false,
     ],
 
     /*
@@ -109,7 +109,7 @@ return [
     */
 
     'preloader' => [
-        'enabled' => true,
+        'enabled' => false,
         'img' => [
             'path' => 'pics/LOGO.png',
             'alt' => 'PBS.NYC Preloader',
@@ -1032,15 +1032,12 @@ return [
                     'asset' => false,
                     'location' => '//cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js',
                 ],
+                // PDF export: the real library (over 1 MB) loads on the first
+                // PDF click instead of on every page.
                 [
                     'type' => 'js',
                     'asset' => false,
-                    'location' => '//cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js',
-                ],
-                [
-                    'type' => 'js',
-                    'asset' => false,
-                    'location' => '//cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js',
+                    'location' => '/js/pdfmake-lazy.js',
                 ],
                 [
                     'type' => 'js',
@@ -1090,7 +1087,7 @@ return [
             ],
         ],
         'Pace' => [
-            'active' => true,
+            'active' => false,
             'files' => [
                 [
                     'type' => 'css',

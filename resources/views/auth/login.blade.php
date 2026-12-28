@@ -55,7 +55,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  
     <!-- Navigation bar with logo -->
     <div class="nav-strip">
-        <a href="{{ env('NEXTJS_FRONTEND_URL', 'https://pbs.nyc') }}/">
+        <a href="{{ config('services.frontend_url') }}/">
             <img src="{{ asset('pics/LOGO.png') }}" alt="PBS NYC Logo" class="nav-logo" onerror="this.onerror=null; this.style.display='none'; this.parentNode.insertBefore(document.createTextNode('PBS NYC'), this);">
         </a>
     </div>

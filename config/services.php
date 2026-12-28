@@ -2,6 +2,10 @@
 
 return [
 
+    // Public website (pbs.nyc) that the login pages link to.
+    'frontend_url' => env('NEXTJS_FRONTEND_URL', 'https://pbs.nyc'),
+    'railway_environment' => env('RAILWAY_ENVIRONMENT_ID'),
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
